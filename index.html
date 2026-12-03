@@ -1,0 +1,2372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atex.in : Online Shopping India - Mobiles, Electronics, Fashion, Home & More</title>
+    <!-- Tailwind CSS CDN for rapid responsive layout and utilities -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp UI & e-commerce icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        atex: {
+                            navy: '#131921',
+                            slate: '#232f3e',
+                            orange: '#febd69',
+                            orangeHover: '#f3a847',
+                            amber: '#ff9900',
+                            yellow: '#ffd814',
+                            yellowHover: '#f7ca00',
+                            buy: '#ffa41c',
+                            buyHover: '#fa8900',
+                            teal: '#007185',
+                            tealHover: '#c7511f',
+                            bg: '#e3e6e6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbar & refined Amazon-style polish */
+        body {
+            background-color: #e3e6e6;
+            color: #0f1111;
+            overflow-x: hidden;
+        }
+
+        /* Signature Amazon-style border hover on header items */
+        .nav-hover {
+            border: 1px solid transparent;
+            border-radius: 3px;
+            transition: border-color 0.15s ease;
+        }
+        .nav-hover:hover {
+            border-color: #ffffff;
+        }
+
+        /* Custom scrollbar for horizontal strips and drawers */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .thin-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .thin-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .thin-scrollbar::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 9999px;
+        }
+        .thin-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #999;
+        }
+
+        /* Subtle 3D tilt & elevation effect on product cards */
+        .product-card {
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+            transform-style: preserve-3d;
+        }
+        .product-card:hover {
+            box-shadow: 0 12px 24px -6px rgba(15, 17, 17, 0.14), 0 4px 10px -2px rgba(15, 17, 17, 0.08);
+        }
+
+        /* Hero bottom fade gradient into page background */
+        .hero-fade {
+            background: linear-gradient(to bottom, rgba(227, 230, 230, 0) 0%, rgba(227, 230, 230, 0.85) 75%, #e3e6e6 100%);
+        }
+
+        /* Atex Assured Badge */
+        .atex-assured {
+            background: linear-gradient(135deg, #131921 0%, #232f3e 100%);
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        .atex-assured::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -6px;
+            width: 12px;
+            height: 100%;
+            background: #ff9900;
+            transform: skewX(-20deg);
+        }
+
+        /* Toast notification animation */
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .toast-enter {
+            animation: slideUpFade 0.25s ease forwards;
+        }
+
+        /* Range slider styling */
+        input[type="range"] {
+            accent-color: #007185;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-atex-orange selection:text-atex-navy">
+
+    <!-- ==================== TOP NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 shadow-md">
+        <!-- Main Dark Navy Header (#131921) -->
+        <div class="bg-atex-navy text-white px-2 sm:px-4 py-2 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2">
+            
+            <!-- Left: Brand Logo + Delivery Location -->
+            <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+                <!-- Mobile All Menu Button -->
+                <button onclick="toggleMobileSidebar()" class="lg:hidden nav-hover p-2 text-white" aria-label="Open menu">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+
+                <!-- Atex Signature Logo with Smile Arrow -->
+                <a href="#" onclick="resetAllFilters(); return false;" class="nav-hover px-2 py-1 flex flex-col items-start group">
+                    <div class="flex items-baseline">
+                        <span class="text-2xl sm:text-[26px] font-extrabold tracking-tight leading-none text-white">atex</span>
+                        <span class="text-xs sm:text-sm font-semibold text-gray-300 ml-0.5">.in</span>
+                    </div>
+                    <!-- Custom SVG Smile / Arrow Accent -->
+                    <svg class="w-16 sm:w-[70px] h-3 -mt-0.5 text-atex-amber group-hover:translate-x-0.5 transition-transform" viewBox="0 0 100 22" fill="none">
+                        <path d="M8 5C30 19 65 19 88 6" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
+                        <path d="M80 3L91 5L86 15" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+
+                <!-- Deliver To Location Selector -->
+                <button onclick="openModal('locationModal')" class="hidden sm:flex nav-hover px-2 py-1.5 items-center gap-1.5 text-left">
+                    <i class="fa-solid fa-location-dot text-white text-base mt-2"></i>
+                    <div class="leading-tight">
+                        <div class="text-[11px] text-gray-300" data-i18n="deliverTo">Deliver to <span id="headerUserNameShort">Guest</span></div>
+                        <div class="text-xs sm:text-[13px] font-bold text-white" id="headerLocationText">Mathura 281406</div>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Center: Category-Scoped Search Bar with Autocomplete -->
+            <div class="order-3 lg:order-2 w-full lg:flex-1 lg:max-w-3xl relative">
+                <form onsubmit="handleSearchSubmit(event)" class="flex w-full h-10 rounded-md overflow-hidden focus-within:ring-[3px] focus-within:ring-atex-amber bg-white">
+                    <select id="searchCategorySelect" onchange="applyFilters()" aria-label="Search in category"
+                        class="bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs sm:text-[13px] px-2.5 border-r border-gray-300 outline-none cursor-pointer max-w-[110px] sm:max-w-[155px] truncate">
+                        <option value="All">All</option>
+                        <option value="Mobiles & Tablets">Mobiles & Tablets</option>
+                        <option value="Electronics & Laptops">Electronics & Laptops</option>
+                        <option value="Fashion">Fashion</option>
+                        <option value="Home & Kitchen">Home & Kitchen</option>
+                        <option value="Appliances">Appliances</option>
+                        <option value="Gaming">Gaming</option>
+                        <option value="Books & Stationery">Books & Stationery</option>
+                        <option value="Beauty & Personal Care">Beauty & Personal Care</option>
+                    </select>
+                    <input type="text" id="searchInput" autocomplete="off"
+                        oninput="handleSearchInput(this.value)"
+                        onfocus="handleSearchInput(this.value)"
+                        placeholder="Search Atex.in for smartphones, laptops, home decor & more..."
+                        class="flex-1 px-3 text-sm text-gray-900 placeholder-gray-500 outline-none">
+                    <button type="button" id="clearSearchBtn" onclick="clearSearchInput()" class="hidden px-2 text-gray-400 hover:text-gray-700">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <button type="submit" aria-label="Search" class="bg-atex-orange hover:bg-atex-orangeHover text-atex-navy px-4 flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                    </button>
+                </form>
+
+                <!-- Live Autocomplete Dropdown -->
+                <div id="searchSuggestions" class="hidden absolute left-0 right-0 top-11 bg-white text-gray-900 rounded-md shadow-2xl border border-gray-200 z-50 max-h-80 overflow-y-auto divide-y divide-gray-100">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Right: Language, Account, Orders, Wishlist, Cart -->
+            <div class="order-2 lg:order-3 flex items-center gap-0.5 sm:gap-1 shrink-0">
+                <!-- Language Toggle (EN / HI) -->
+                <button onclick="toggleLanguage()" class="hidden md:flex nav-hover px-2 py-2 items-center gap-1 text-xs font-bold" title="Switch Language (English / Hindi)">
+                    <span class="text-base">🇮🇳</span>
+                    <span id="langBadge">EN</span>
+                    <i class="fa-solid fa-caret-down text-[10px] text-gray-400"></i>
+                </button>
+
+                <!-- Account & Lists -->
+                <button onclick="openModal('accountModal')" class="nav-hover px-2 py-1.5 text-left leading-tight">
+                    <div class="text-[11px] text-gray-200 truncate max-w-[85px] sm:max-w-[110px]">
+                        <span data-i18n="hello">Hello,</span> <span id="navAccountName">sign in</span>
+                    </div>
+                    <div class="text-xs sm:text-[13px] font-bold flex items-center gap-1">
+                        <span data-i18n="accountLists">Account & Lists</span>
+                        <i class="fa-solid fa-caret-down text-[10px] text-gray-400 hidden sm:inline"></i>
+                    </div>
+                </button>
+
+                <!-- Returns & Orders -->
+                <button onclick="openOrdersDrawer()" class="hidden sm:block nav-hover px-2 py-1.5 text-left leading-tight relative">
+                    <div class="text-[11px] text-gray-200" data-i18n="returns">Returns</div>
+                    <div class="text-[13px] font-bold flex items-center gap-1">
+                        <span data-i18n="orders">& Orders</span>
+                        <span id="ordersCountPill" class="hidden bg-atex-amber text-atex-navy text-[10px] font-extrabold px-1.5 rounded-full">0</span>
+                    </div>
+                </button>
+
+                <!-- Wishlist Drawer Trigger -->
+                <button onclick="openWishlistDrawer()" class="nav-hover px-2 py-1.5 flex items-center gap-1 relative" title="Your Wishlist">
+                    <div class="relative">
+                        <i class="fa-regular fa-heart text-xl text-white"></i>
+                        <span id="wishlistBadge" class="absolute -top-1.5 -right-2 bg-atex-amber text-atex-navy text-[11px] font-extrabold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center">0</span>
+                    </div>
+                    <span class="hidden xl:inline text-[13px] font-bold mt-1">Wishlist</span>
+                </button>
+
+                <!-- Shopping Cart Trigger -->
+                <button onclick="openCartDrawer()" class="nav-hover px-2 py-1.5 flex items-end gap-1 relative" aria-label="Shopping Cart">
+                    <div class="relative flex items-center">
+                        <i class="fa-solid fa-cart-shopping text-2xl text-white"></i>
+                        <span id="cartBadge" class="absolute -top-2 left-3 bg-atex-amber text-atex-navy text-xs font-extrabold min-w-[20px] h-[20px] px-1 rounded-full flex items-center justify-center shadow">0</span>
+                    </div>
+                    <span class="hidden sm:inline text-[13px] font-bold" data-i18n="cart">Cart</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Secondary Sub-Navigation Bar (#232f3e) -->
+        <nav class="bg-atex-slate text-white text-[13px] px-2 sm:px-4 py-1 flex items-center gap-1 overflow-x-auto no-scrollbar whitespace-nowrap">
+            <button onclick="toggleMobileSidebar()" class="nav-hover px-2 py-1 font-bold flex items-center gap-1.5 shrink-0">
+                <i class="fa-solid fa-bars text-base"></i>
+                <span data-i18n="all">All</span>
+            </button>
+            <button onclick="filterByQuickTag('deals')" class="nav-hover px-2.5 py-1 text-atex-orange font-semibold shrink-0">
+                <i class="fa-solid fa-bolt mr-1"></i>Today's Deals
+            </button>
+            <button onclick="selectCategory('Mobiles & Tablets')" class="nav-hover px-2.5 py-1 shrink-0">Mobiles & Tablets</button>
+            <button onclick="selectCategory('Electronics & Laptops')" class="nav-hover px-2.5 py-1 shrink-0">Electronics & Laptops</button>
+            <button onclick="selectCategory('Fashion')" class="nav-hover px-2.5 py-1 shrink-0">Fashion</button>
+            <button onclick="selectCategory('Home & Kitchen')" class="nav-hover px-2.5 py-1 shrink-0">Home & Kitchen</button>
+            <button onclick="selectCategory('Appliances')" class="nav-hover px-2.5 py-1 shrink-0">Appliances</button>
+            <button onclick="selectCategory('Gaming')" class="nav-hover px-2.5 py-1 shrink-0">Gaming</button>
+            <button onclick="selectCategory('Books & Stationery')" class="nav-hover px-2.5 py-1 shrink-0">Books & Stationery</button>
+            <button onclick="selectCategory('Beauty & Personal Care')" class="nav-hover px-2.5 py-1 shrink-0">Beauty</button>
+            <button onclick="filterByQuickTag('assured')" class="nav-hover px-2.5 py-1 shrink-0 flex items-center gap-1 text-sky-300 font-medium">
+                <i class="fa-solid fa-shield-halved"></i> Atex Assured
+            </button>
+        </nav>
+
+        <!-- Mobile Location Strip -->
+        <div onclick="openModal('locationModal')" class="sm:hidden bg-[#37475a] text-white text-xs px-3 py-1.5 flex items-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-location-dot"></i>
+            <span id="mobileLocationText">Deliver to Mathura 281406 - Update location</span>
+            <i class="fa-solid fa-chevron-down text-[10px] ml-auto"></i>
+        </div>
+    </header>
+
+    <!-- ==================== HERO CAROUSEL & OVERLAPPING DEAL CARDS ==================== -->
+    <section id="heroSection" class="relative max-w-[1500px] mx-auto">
+        <!-- Hero Banner Slider -->
+        <div class="relative h-[260px] sm:h-[360px] lg:h-[440px] overflow-hidden select-none">
+            <div id="heroSlidesContainer" class="h-full w-full relative">
+                <!-- Slide 1: Great Atex Electronics Festival -->
+                <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-100 bg-gradient-to-r from-[#0f172a] via-[#1e3a8a] to-[#0284c7] flex items-start pt-8 sm:pt-12 px-8 sm:px-16">
+                    <div class="max-w-xl text-white z-10">
+                        <span class="inline-block bg-atex-amber text-atex-navy text-xs font-extrabold px-2.5 py-1 rounded uppercase tracking-wider mb-2">Atex Mega Tech Fest</span>
+                        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">Up to 45% Off Flagship Mobiles & Laptops</h1>
+                        <p class="text-xs sm:text-base text-blue-100 mt-2">No-cost EMI starting ₹1,499/mo + Instant ₹3,000 Bank Discount.</p>
+                        <button onclick="selectCategory('Electronics & Laptops'); scrollToCatalog();" class="mt-4 bg-atex-yellow hover:bg-atex-yellowHover text-atex-navy font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-lg transition">
+                            Explore Tech Deals <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                    <div class="hidden md:flex ml-auto items-center justify-center pr-12 opacity-90">
+                        <div class="w-56 h-56 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex flex-col items-center justify-center text-white p-6 text-center shadow-2xl">
+                            <i class="fa-solid fa-laptop-code text-5xl text-atex-amber mb-2"></i>
+                            <span class="font-bold text-lg">Next-Gen Gear</span>
+                            <span class="text-xs text-blue-200">Same-Day Atex Dispatch</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2: Home & Kitchen Makeover -->
+                <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-0 pointer-events-none bg-gradient-to-r from-[#14532d] via-[#15803d] to-[#ca8a04] flex items-start pt-8 sm:pt-12 px-8 sm:px-16">
+                    <div class="max-w-xl text-white z-10">
+                        <span class="inline-block bg-white text-green-900 text-xs font-extrabold px-2.5 py-1 rounded uppercase tracking-wider mb-2">Home & Kitchen Upgrade</span>
+                        <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">Smart Appliances & Culinary Essentials</h2>
+                        <p class="text-xs sm:text-base text-green-100 mt-2">Air fryers, espresso machines & ergonomic decor starting ₹799.</p>
+                        <button onclick="selectCategory('Home & Kitchen'); scrollToCatalog();" class="mt-4 bg-atex-yellow hover:bg-atex-yellowHover text-atex-navy font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-lg transition">
+                            Shop Home & Kitchen <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                    <div class="hidden md:flex ml-auto items-center justify-center pr-12 opacity-90">
+                        <div class="w-56 h-56 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex flex-col items-center justify-center text-white p-6 text-center shadow-2xl">
+                            <i class="fa-solid fa-mug-hot text-5xl text-yellow-300 mb-2"></i>
+                            <span class="font-bold text-lg">Up to 60% Off</span>
+                            <span class="text-xs text-green-100">Top Rated Kitchen Brands</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3: Fashion & Lifestyle -->
+                <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-0 pointer-events-none bg-gradient-to-r from-[#4c0519] via-[#9f1239] to-[#ea580c] flex items-start pt-8 sm:pt-12 px-8 sm:px-16">
+                    <div class="max-w-xl text-white z-10">
+                        <span class="inline-block bg-atex-amber text-atex-navy text-xs font-extrabold px-2.5 py-1 rounded uppercase tracking-wider mb-2">Atex Fashion Studio</span>
+                        <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">New Season Styles, Sneakers & Smartwatches</h2>
+                        <p class="text-xs sm:text-base text-rose-100 mt-2">Easy 10-day returns & free doorstep exchange across India.</p>
+                        <button onclick="selectCategory('Fashion'); scrollToCatalog();" class="mt-4 bg-atex-yellow hover:bg-atex-yellowHover text-atex-navy font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-lg transition">
+                            Browse Fashion <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                    <div class="hidden md:flex ml-auto items-center justify-center pr-12 opacity-90">
+                        <div class="w-56 h-56 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex flex-col items-center justify-center text-white p-6 text-center shadow-2xl">
+                            <i class="fa-solid fa-bag-shopping text-5xl text-amber-300 mb-2"></i>
+                            <span class="font-bold text-lg">Min. 40% Off</span>
+                            <span class="text-xs text-rose-100">Curated Wardrobe Picks</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Left / Right Carousel Controls -->
+            <button onclick="prevHeroSlide()" aria-label="Previous slide" class="absolute left-2 top-1/3 -translate-y-1/2 z-20 w-10 h-20 sm:w-12 sm:h-28 rounded border-2 border-transparent hover:border-white/80 focus:border-white text-white/90 hover:text-white flex items-center justify-center text-2xl sm:text-3xl bg-black/15 hover:bg-black/30 transition">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button onclick="nextHeroSlide()" aria-label="Next slide" class="absolute right-2 top-1/3 -translate-y-1/2 z-20 w-10 h-20 sm:w-12 sm:h-28 rounded border-2 border-transparent hover:border-white/80 focus:border-white text-white/90 hover:text-white flex items-center justify-center text-2xl sm:text-3xl bg-black/15 hover:bg-black/30 transition">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <!-- Bottom Gradient Fade -->
+            <div class="hero-fade absolute bottom-0 inset-x-0 h-28 sm:h-40 pointer-events-none"></div>
+        </div>
+
+        <!-- Overlapping 4-Column Category Deal Cards (Iconic Amazon Style) -->
+        <div class="relative z-20 -mt-14 sm:-mt-28 lg:-mt-36 px-3 sm:px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Card 1 -->
+            <div class="bg-white rounded-md p-4 shadow-sm flex flex-col justify-between">
+                <h3 class="text-lg font-bold text-gray-900 mb-3">Up to 40% off | Flagship Mobiles</h3>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div onclick="selectCategory('Mobiles & Tablets'); scrollToCatalog();" class="cursor-pointer group">
+                        <div class="bg-gray-100 rounded overflow-hidden aspect-square">
+                            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=300&q=80" alt="5G Smartphones" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        </div>
+                        <span class="text-xs text-gray-700 mt-1 block">5G Flagships</span>
+                    </div>
+                    <div onclick="selectCategory('Mobiles & Tablets'); scrollToCatalog();" class="cursor-pointer group">
+                        <div class="bg-gray-100 rounded overflow-hidden aspect-square">
+                            <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=300&q=80" alt="Tablets" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        </div>
+                        <span class="text-xs text-gray-700 mt-1 block">Pro Tablets</span>
+                    </div>
+                    <div onclick="selectCategory('Electronics & Laptops'); scrollToCatalog();" class="cursor-pointer group">
+                        <div class="bg-gray-100 rounded overflow-hidden aspect-square">
+                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=300&q=80" alt="Audio" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        </div>
+                        <span class="text-xs text-gray-700 mt-1 block">ANC Headphones</span>
+                    </div>
+                    <div onclick="selectCategory('Electronics & Laptops'); scrollToCatalog();" class="cursor-pointer group">
+                        <div class="bg-gray-100 rounded overflow-hidden aspect-square">
+                            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=300&q=80" alt="Smartwatches" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        </div>
+                        <span class="text-xs text-gray-700 mt-1 block">Smartwatches</span>
+                    </div>
+                </div>
+                <button onclick="selectCategory('Mobiles & Tablets'); scrollToCatalog();" class="text-xs font-semibold text-atex-teal hover:text-atex-tealHover hover:underline mt-3 text-left">
+                    See all mobile offers
+                </button>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-white rounded-md p-4 shadow-sm flex flex-col justify-between">
+                <h3 class="text-lg font-bold text-gray-900 mb-3">Appliances for your home | Up to 55% off</h3>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div onclick="selectCategory('Appliances'); scrollToCatalog();" class="cursor-pointer group">
+                        <div class="bg-gray-100 rounded overflow-hidden aspect-square">
+                            <img src="https://images.unsplash.com/photo-1585338107529-13afc5f02586?auto=format&fit=crop&w=300&q=80" alt="Air Conditioners" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        </div>
+                        <span class="text-xs text-gray-700 mt-1 block">Inverter ACs</span>
+                    </div>
+                    <div onclick="selectCategory('Appliances'); scrollToCatalog();" class="cursor-pointer group">
+                        <div class="bg-gray-100 rounded overflow-hidden aspect-square">
+                            <img src="https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=300&q=80" alt="Refrigerators" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        </div>
+                        <span class="text-xs text-gray-700 mt-1 block">Refrigerators</span>
+                    </div>
+                    <div onclick="selectCategory('Home & Kitchen'); scrollToCatalog();" class="cursor-pointer group">
+                        <div class="bg-gray-100 rounded overflow-hidden aspect-square">
+                            <img src="https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=300&q=80" alt="Coffee Makers" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        </div>
+                        <span class="text-xs text-gray-700 mt-1 block">Coffee & Espresso</span>
+                    </div>
+                    <div onclick="selectCategory('Appliances'); scrollToCatalog();" class="cursor-pointer group">
+                        <div class="bg-gray-100 rounded overflow-hidden aspect-square">
+                            <img src="https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=300&q=80" alt="Vacuum Cleaners" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        </div>
+                        <span class="text-xs text-gray-700 mt-1 block">Robot Vacuums</span>
+                    </div>
+                </div>
+                <button onclick="selectCategory('Appliances'); scrollToCatalog();" class="text-xs font-semibold text-atex-teal hover:text-atex-tealHover hover:underline mt-3 text-left">
+                    Explore all appliances
+                </button>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white rounded-md p-4 shadow-sm flex flex-col justify-between">
+                <h3 class="text-lg font-bold text-gray-900 mb-3">Level up your Gaming & Setup</h3>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div onclick="selectCategory('Gaming'); scrollToCatalog();" class="cursor-pointer group">
+                        <div class="bg-gray-100 rounded overflow-hidden aspect-square">
+                            <img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=300&q=80" alt="Consoles" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        </div>
+                        <span class="text-xs text-gray-700 mt-1 block">Next-Gen Consoles</span>
+                    </div>
+                    <div onclick="selectCategory('Gaming'); scrollToCatalog();" class="cursor-pointer group">
+                        <div class="bg-gray-100 rounded overflow-hidden aspect-square">
+                            <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=300&q=80" alt="Mechanical Keyboards" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        </div>
+                        <span class="text-xs text-gray-700 mt-1 block">RGB Keyboards</span>
+                    </div>
+                    <div onclick="selectCategory('Electronics & Laptops'); scrollToCatalog();" class="cursor-pointer group">
+                        <div class="bg-gray-100 rounded overflow-hidden aspect-square">
+                            <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=300&q=80" alt="Monitors" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        </div>
+                        <span class="text-xs text-gray-700 mt-1 block">4K Monitors</span>
+                    </div>
+                    <div onclick="selectCategory('Gaming'); scrollToCatalog();" class="cursor-pointer group">
+                        <div class="bg-gray-100 rounded overflow-hidden aspect-square">
+                            <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=300&q=80" alt="Controllers" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        </div>
+                        <span class="text-xs text-gray-700 mt-1 block">Pro Controllers</span>
+                    </div>
+                </div>
+                <button onclick="selectCategory('Gaming'); scrollToCatalog();" class="text-xs font-semibold text-atex-teal hover:text-atex-tealHover hover:underline mt-3 text-left">
+                    Shop Gaming Store
+                </button>
+            </div>
+
+            <!-- Card 4: Promo / Sign-in & Quick Coupon Box -->
+            <div class="flex flex-col gap-4">
+                <div class="bg-white rounded-md p-4 shadow-sm">
+                    <h3 class="text-lg font-bold text-gray-900" id="promoCardGreeting">Sign in for your best experience</h3>
+                    <p class="text-xs text-gray-600 mt-1">Unlock personalized recommendations, fast checkout & order tracking.</p>
+                    <button id="promoCardBtn" onclick="openModal('accountModal')" class="w-full mt-3 bg-atex-yellow hover:bg-atex-yellowHover text-atex-navy font-semibold text-xs sm:text-sm py-2 rounded-lg shadow-sm transition">
+                        Sign in securely
+                    </button>
+                </div>
+                <div class="bg-gradient-to-br from-atex-navy to-atex-slate text-white rounded-md p-4 shadow-sm flex-1 flex flex-col justify-between relative overflow-hidden">
+                    <div>
+                        <span class="bg-atex-amber text-atex-navy text-[10px] font-extrabold px-2 py-0.5 rounded uppercase">Limited Offer</span>
+                        <h4 class="text-base font-bold mt-2">Extra 10% Off on First Order</h4>
+                        <p class="text-xs text-gray-300 mt-1">Use code <span class="font-mono font-bold text-atex-orange bg-white/10 px-1.5 py-0.5 rounded">ATEX10</span> or <span class="font-mono font-bold text-atex-orange bg-white/10 px-1.5 py-0.5 rounded">WELCOME500</span> at checkout.</p>
+                    </div>
+                    <button onclick="copyPromoCode('ATEX10')" class="mt-3 self-start text-xs font-semibold bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded flex items-center gap-1.5 transition">
+                        <i class="fa-regular fa-copy"></i> Copy Code ATEX10
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TODAY'S BLOCKBUSTER DEALS STRIP ==================== -->
+    <section class="max-w-[1500px] mx-auto px-3 sm:px-5 mt-5">
+        <div class="bg-white rounded-md p-4 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-3">
+                    <h2 class="text-lg sm:text-xl font-bold text-gray-900">Blockbuster Deals with Atex Assured</h2>
+                    <button onclick="filterByQuickTag('deals'); scrollToCatalog();" class="text-xs sm:text-sm font-semibold text-atex-teal hover:text-atex-tealHover hover:underline">See all deals</button>
+                </div>
+                <div class="hidden sm:flex items-center gap-1.5">
+                    <button onclick="scrollDealStrip(-400)" aria-label="Scroll left" class="w-8 h-8 rounded-full border border-gray-300 hover:bg-gray-100 flex items-center justify-center text-gray-700">
+                        <i class="fa-solid fa-chevron-left text-xs"></i>
+                    </button>
+                    <button onclick="scrollDealStrip(400)" aria-label="Scroll right" class="w-8 h-8 rounded-full border border-gray-300 hover:bg-gray-100 flex items-center justify-center text-gray-700">
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="dealsStrip" class="flex gap-3.5 overflow-x-auto no-scrollbar pb-2 scroll-smooth">
+                <!-- Populated via JS with top discounted items -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MAIN CATALOG SECTION (SIDEBAR + GRID) ==================== -->
+    <main id="catalogSection" class="max-w-[1500px] mx-auto px-3 sm:px-5 mt-5 pb-12">
+        <!-- Top Results & Sorting Toolbar -->
+        <div class="bg-white rounded-md px-4 py-2.5 shadow-sm mb-4 flex flex-wrap items-center justify-between gap-3 border border-gray-200/80">
+            <div class="flex items-center gap-2 text-xs sm:text-sm text-gray-700">
+                <button onclick="toggleFilterDrawerMobile()" class="lg:hidden bg-gray-100 hover:bg-gray-200 border border-gray-300 px-3 py-1.5 rounded font-semibold flex items-center gap-1.5">
+                    <i class="fa-solid fa-sliders"></i> Filters
+                </button>
+                <span>Showing <strong id="resultCount" class="text-gray-900">0</strong> results</span>
+                <span id="activeCategoryLabel" class="text-atex-teal font-semibold"></span>
+                <button id="resetFiltersTopBtn" onclick="resetAllFilters()" class="hidden text-xs text-red-600 hover:underline font-medium ml-2">
+                    Clear all filters
+                </button>
+            </div>
+
+            <div class="flex items-center gap-2 ml-auto">
+                <label for="sortSelect" class="text-xs text-gray-600 hidden sm:inline">Sort by:</label>
+                <select id="sortSelect" onchange="applyFilters()" class="bg-gray-100 hover:bg-gray-200 border border-gray-300 rounded-md px-2.5 py-1.5 text-xs sm:text-[13px] font-medium text-gray-800 outline-none cursor-pointer">
+                    <option value="featured">Featured</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="rating-desc">Avg. Customer Review</option>
+                    <option value="discount-desc">Discount: High to Low</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-5 items-start">
+            <!-- Left Filter Sidebar (Desktop Sticky + Mobile Slide-over) -->
+            <aside id="filterSidebar" class="hidden lg:block w-full lg:w-64 shrink-0 bg-white rounded-md p-4 shadow-sm border border-gray-200/80 lg:sticky lg:top-28 space-y-5">
+                <div class="flex items-center justify-between lg:hidden border-b pb-2">
+                    <h3 class="font-bold text-base">Filters</h3>
+                    <button onclick="toggleFilterDrawerMobile()" class="text-gray-500 hover:text-gray-900 text-lg"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <!-- Atex Assured Toggle -->
+                <div>
+                    <h4 class="text-sm font-bold text-gray-900 mb-2">Atex Delivery & Quality</h4>
+                    <label class="flex items-center gap-2 cursor-pointer select-none">
+                        <input type="checkbox" id="filterAssured" onchange="applyFilters()" class="w-4 h-4 rounded text-atex-teal focus:ring-0">
+                        <span class="atex-assured text-[11px] font-bold px-2 py-0.5 rounded-sm tracking-wide">Atex Assured</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer select-none mt-2">
+                        <input type="checkbox" id="filterInStock" onchange="applyFilters()" class="w-4 h-4 rounded text-atex-teal focus:ring-0">
+                        <span class="text-xs text-gray-700">In Stock Only</span>
+                    </label>
+                </div>
+
+                <hr class="border-gray-200">
+
+                <!-- Category Filter -->
+                <div>
+                    <h4 class="text-sm font-bold text-gray-900 mb-2">Department</h4>
+                    <ul id="sidebarCategoryList" class="space-y-1.5 text-xs sm:text-[13px]">
+                        <!-- Populated via JS -->
+                    </ul>
+                </div>
+
+                <hr class="border-gray-200">
+
+                <!-- Customer Review Rating Filter -->
+                <div>
+                    <h4 class="text-sm font-bold text-gray-900 mb-2">Customer Reviews</h4>
+                    <div class="space-y-1.5 text-xs">
+                        <button onclick="setMinRating(4)" data-rating="4" class="rating-filter-btn flex items-center gap-1.5 w-full text-left py-0.5 hover:text-atex-tealHover">
+                            <span class="text-atex-amber text-sm">★★★★☆</span> <span>& Up</span>
+                        </button>
+                        <button onclick="setMinRating(3)" data-rating="3" class="rating-filter-btn flex items-center gap-1.5 w-full text-left py-0.5 hover:text-atex-tealHover">
+                            <span class="text-atex-amber text-sm">★★★☆☆</span> <span>& Up</span>
+                        </button>
+                        <button onclick="setMinRating(0)" data-rating="0" class="rating-filter-btn flex items-center gap-1.5 w-full text-left py-0.5 text-gray-500 hover:text-atex-tealHover">
+                            <span>All Ratings</span>
+                        </button>
+                    </div>
+                </div>
+
+                <hr class="border-gray-200">
+
+                <!-- Price Range Slider & Presets -->
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <h4 class="text-sm font-bold text-gray-900">Max Price</h4>
+                        <span id="priceSliderValue" class="text-xs font-bold text-atex-teal">₹1,50,000</span>
+                    </div>
+                    <input type="range" id="priceRangeSlider" min="500" max="150000" step="500" value="150000"
+                        oninput="handlePriceSlider(this.value)" class="w-full cursor-pointer">
+                    <div class="flex justify-between text-[11px] text-gray-500 mt-0.5">
+                        <span>₹500</span>
+                        <span>₹1,50,000+</span>
+                    </div>
+
+                    <div class="mt-3 space-y-1 text-xs text-gray-700">
+                        <button onclick="setPricePreset(1000)" class="block hover:text-atex-tealHover">Under ₹1,000</button>
+                        <button onclick="setPricePreset(5000)" class="block hover:text-atex-tealHover">Under ₹5,000</button>
+                        <button onclick="setPricePreset(20000)" class="block hover:text-atex-tealHover">Under ₹20,000</button>
+                        <button onclick="setPricePreset(50000)" class="block hover:text-atex-tealHover">Under ₹50,000</button>
+                        <button onclick="setPricePreset(150000)" class="block text-atex-teal hover:underline font-medium">Any Price</button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Product Grid Container -->
+            <div class="flex-1 w-full">
+                <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
+                    <!-- 64 Product Cards rendered dynamically via JS -->
+                </div>
+
+                <!-- Empty State if no products match -->
+                <div id="emptyState" class="hidden bg-white rounded-md p-10 text-center shadow-sm">
+                    <i class="fa-solid fa-box-open text-5xl text-gray-300 mb-3"></i>
+                    <h3 class="text-lg font-bold text-gray-800">No matching products found</h3>
+                    <p class="text-sm text-gray-500 mt-1">Try adjusting your search keywords, price slider, or category filters.</p>
+                    <button onclick="resetAllFilters()" class="mt-4 bg-atex-yellow hover:bg-atex-yellowHover text-atex-navy font-bold text-sm px-5 py-2 rounded-full">
+                        Reset All Filters
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== AMAZON-STYLE MULTI-COLUMN FOOTER ==================== -->
+    <footer class="bg-atex-slate text-white mt-8">
+        <!-- Back to top button -->
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="w-full bg-[#37475a] hover:bg-[#485769] text-white text-xs sm:text-[13px] font-medium py-3.5 transition-colors">
+            Back to top
+        </button>
+
+        <!-- Main Footer Links -->
+        <div class="max-w-6xl mx-auto px-6 py-10 grid grid-cols-2 md:grid-cols-4 gap-8 text-xs sm:text-[13px]">
+            <div>
+                <h4 class="font-bold text-white text-sm sm:text-base mb-3">Get to Know Us</h4>
+                <ul class="space-y-2 text-gray-300">
+                    <li><a href="#catalogSection" class="hover:underline">About Atex India</a></li>
+                    <li><a href="#catalogSection" class="hover:underline">Careers at Atex</a></li>
+                    <li><a href="#catalogSection" class="hover:underline">Press Releases</a></li>
+                    <li><a href="#catalogSection" class="hover:underline">Atex Science & Tech</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white text-sm sm:text-base mb-3">Connect with Us</h4>
+                <ul class="space-y-2 text-gray-300">
+                    <li><a href="#catalogSection" class="hover:underline">Facebook</a></li>
+                    <li><a href="#catalogSection" class="hover:underline">X (Twitter)</a></li>
+                    <li><a href="#catalogSection" class="hover:underline">Instagram</a></li>
+                    <li><a href="#catalogSection" class="hover:underline">YouTube India</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white text-sm sm:text-base mb-3">Make Money with Us</h4>
+                <ul class="space-y-2 text-gray-300">
+                    <li><a href="#catalogSection" class="hover:underline">Sell on Atex</a></li>
+                    <li><a href="#catalogSection" class="hover:underline">Sell under Atex Accelerator</a></li>
+                    <li><a href="#catalogSection" class="hover:underline">Protect and Build Your Brand</a></li>
+                    <li><a href="#catalogSection" class="hover:underline">Atex Global Selling</a></li>
+                    <li><a href="#catalogSection" class="hover:underline">Become an Affiliate</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white text-sm sm:text-base mb-3">Let Us Help You</h4>
+                <ul class="space-y-2 text-gray-300">
+                    <li><button onclick="openModal('accountModal')" class="hover:underline text-left">Your Account</button></li>
+                    <li><button onclick="openOrdersDrawer()" class="hover:underline text-left">Returns Centre & Orders</button></li>
+                    <li><a href="#catalogSection" class="hover:underline">100% Purchase Protection</a></li>
+                    <li><a href="#catalogSection" class="hover:underline">Atex App Download</a></li>
+                    <li><a href="#catalogSection" class="hover:underline">Help & Customer Service</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Bottom Brand Strip -->
+        <div class="border-t border-gray-700 py-6 px-4 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8">
+            <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="flex flex-col items-start">
+                <div class="flex items-baseline">
+                    <span class="text-2xl font-extrabold tracking-tight leading-none text-white">atex</span>
+                    <span class="text-xs font-semibold text-gray-300 ml-0.5">.in</span>
+                </div>
+                <svg class="w-16 h-2.5 -mt-0.5 text-atex-amber" viewBox="0 0 100 22" fill="none">
+                    <path d="M8 5C30 19 65 19 88 6" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
+                    <path d="M80 3L91 5L86 15" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+            <div class="flex items-center gap-3 text-xs text-gray-300">
+                <button onclick="toggleLanguage()" class="border border-gray-500 rounded px-3 py-1.5 hover:border-white flex items-center gap-2">
+                    <i class="fa-solid fa-globe"></i> <span id="footerLangLabel">English (IN)</span>
+                </button>
+                <span class="border border-gray-500 rounded px-3 py-1.5">🇮🇳 India (₹ INR)</span>
+            </div>
+        </div>
+
+        <div class="bg-atex-navy text-gray-400 text-[11px] py-4 px-4 text-center space-y-1">
+            <div class="flex flex-wrap justify-center gap-4">
+                <span>Conditions of Use & Sale</span>
+                <span>Privacy Notice</span>
+                <span>Interest-Based Ads</span>
+            </div>
+            <p>© 1996-2026, Atex.com, Inc. or its affiliates. Built for instant GitHub Pages deployment.</p>
+        </div>
+    </footer>
+
+    <!-- ==================== DRAWERS & MODALS ==================== -->
+
+    <!-- Backdrop Overlay -->
+    <div id="globalBackdrop" onclick="closeAllOverlays()" class="hidden fixed inset-0 bg-black/60 z-50 transition-opacity"></div>
+
+    <!-- 1. MOBILE NAVIGATION SIDEBAR DRAWER -->
+    <div id="mobileNavDrawer" class="fixed top-0 left-0 bottom-0 w-80 max-w-[85vw] bg-white z-50 transform -translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        <div class="bg-atex-slate text-white px-5 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-2.5 font-bold text-base">
+                <i class="fa-solid fa-circle-user text-2xl"></i>
+                <span>Hello, <span id="drawerUserName">Guest</span></span>
+            </div>
+            <button onclick="closeAllOverlays()" class="text-white hover:text-gray-300 text-xl"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="flex-1 overflow-y-auto divide-y divide-gray-200 text-sm">
+            <div class="p-4">
+                <h4 class="font-bold text-gray-900 mb-2">Trending</h4>
+                <ul class="space-y-2.5 text-gray-700">
+                    <li><button onclick="filterByQuickTag('deals'); closeAllOverlays(); scrollToCatalog();" class="w-full text-left">Today's Blockbuster Deals</button></li>
+                    <li><button onclick="filterByQuickTag('assured'); closeAllOverlays(); scrollToCatalog();" class="w-full text-left">Atex Assured Bestsellers</button></li>
+                </ul>
+            </div>
+            <div class="p-4">
+                <h4 class="font-bold text-gray-900 mb-2">Shop By Category</h4>
+                <ul id="mobileDrawerCategories" class="space-y-2.5 text-gray-700">
+                    <!-- Populated via JS -->
+                </ul>
+            </div>
+            <div class="p-4">
+                <h4 class="font-bold text-gray-900 mb-2">Help & Settings</h4>
+                <ul class="space-y-2.5 text-gray-700">
+                    <li><button onclick="closeAllOverlays(); openModal('accountModal');" class="w-full text-left">Your Account</button></li>
+                    <li><button onclick="closeAllOverlays(); openOrdersDrawer();" class="w-full text-left">Returns & Orders</button></li>
+                    <li><button onclick="closeAllOverlays(); openWishlistDrawer();" class="w-full text-left">Your Wishlist</button></li>
+                    <li><button onclick="closeAllOverlays(); openModal('locationModal');" class="w-full text-left">Change Delivery Pincode</button></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. SHOPPING CART SLIDE-OUT DRAWER -->
+    <div id="cartDrawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        <div class="bg-atex-navy text-white px-5 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-cart-shopping text-atex-amber text-lg"></i>
+                <h3 class="font-bold text-base">Shopping Cart (<span id="drawerCartCount">0</span>)</h3>
+            </div>
+            <button onclick="closeAllOverlays()" class="text-gray-300 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <!-- Free Delivery Progress Bar -->
+        <div class="bg-gray-50 px-5 py-3 border-b border-gray-200">
+            <div id="freeDeliveryStatus" class="text-xs text-gray-700 mb-1.5 font-medium">
+                Add ₹499 more to qualify for FREE Atex Delivery!
+            </div>
+            <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                <div id="freeDeliveryBar" class="h-full bg-green-600 transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto thin-scrollbar p-4 space-y-3">
+            <!-- Rendered via JS -->
+        </div>
+
+        <!-- Promo Code & Checkout Footer -->
+        <div id="cartFooter" class="border-t border-gray-200 bg-gray-50 p-4 space-y-3">
+            <!-- Promo Code Input -->
+            <div class="flex gap-2">
+                <input type="text" id="promoInput" placeholder="Promo code (ATEX10 / WELCOME500)" class="flex-1 border border-gray-300 rounded px-3 py-1.5 text-xs uppercase outline-none focus:border-atex-teal">
+                <button onclick="applyPromoCode()" class="bg-atex-slate hover:bg-atex-navy text-white text-xs font-semibold px-3.5 py-1.5 rounded transition">Apply</button>
+            </div>
+            <div id="promoFeedback" class="hidden text-xs font-medium"></div>
+
+            <!-- Totals Breakdown -->
+            <div class="space-y-1 text-xs text-gray-600">
+                <div class="flex justify-between">
+                    <span>Items Subtotal:</span>
+                    <span id="cartSubtotal" class="font-semibold text-gray-900">₹0</span>
+                </div>
+                <div id="cartDiscountRow" class="hidden flex justify-between text-green-700 font-medium">
+                    <span>Promo Discount (<span id="appliedPromoLabel"></span>):</span>
+                    <span id="cartDiscountAmount">-₹0</span>
+                </div>
+                <div class="flex justify-between">
+                    <span>Delivery Fee:</span>
+                    <span id="cartDeliveryFee" class="font-medium text-green-700">FREE</span>
+                </div>
+                <div class="flex justify-between text-base font-bold text-gray-900 pt-2 border-t border-gray-200">
+                    <span>Order Total:</span>
+                    <span id="cartGrandTotal">₹0</span>
+                </div>
+            </div>
+
+            <button onclick="openCheckoutModal()" class="w-full bg-atex-yellow hover:bg-atex-yellowHover text-atex-navy font-bold text-sm py-2.5 rounded-full shadow transition">
+                Proceed to Buy
+            </button>
+        </div>
+    </div>
+
+    <!-- 3. WISHLIST DRAWER -->
+    <div id="wishlistDrawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        <div class="bg-atex-slate text-white px-5 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-heart text-rose-400 text-lg"></i>
+                <h3 class="font-bold text-base">Your Wishlist (<span id="drawerWishlistCount">0</span>)</h3>
+            </div>
+            <button onclick="closeAllOverlays()" class="text-gray-300 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="wishlistItemsContainer" class="flex-1 overflow-y-auto thin-scrollbar p-4 space-y-3">
+            <!-- Rendered via JS -->
+        </div>
+    </div>
+
+    <!-- 4. RETURNS & ORDERS HISTORY DRAWER -->
+    <div id="ordersDrawer" class="fixed top-0 right-0 bottom-0 w-full max-w-lg bg-white z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        <div class="bg-atex-navy text-white px-5 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-box-archive text-atex-amber text-lg"></i>
+                <h3 class="font-bold text-base">Returns & Orders</h3>
+            </div>
+            <button onclick="closeAllOverlays()" class="text-gray-300 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="ordersContainer" class="flex-1 overflow-y-auto thin-scrollbar p-4 space-y-4 bg-gray-50">
+            <!-- Rendered via JS -->
+        </div>
+    </div>
+
+    <!-- 5. PRODUCT QUICK VIEW / FULL DETAIL MODAL -->
+    <div id="productModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 pointer-events-none">
+        <div class="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto thin-scrollbar shadow-2xl pointer-events-auto relative border border-gray-200">
+            <button onclick="closeAllOverlays()" class="sticky top-3 float-right mr-3 z-20 w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 flex items-center justify-center shadow">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div id="productModalContent" class="p-5 sm:p-8">
+                <!-- Populated dynamically when user clicks a product -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. DELIVERY LOCATION PINCODE MODAL -->
+    <div id="locationModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+        <div class="bg-white rounded-lg max-w-sm w-full shadow-2xl pointer-events-auto overflow-hidden">
+            <div class="bg-gray-100 px-5 py-3.5 border-b border-gray-200 flex items-center justify-between">
+                <h3 class="font-bold text-sm text-gray-900">Choose your location</h3>
+                <button onclick="closeAllOverlays()" class="text-gray-500 hover:text-gray-800"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-5 space-y-4 text-xs">
+                <p class="text-gray-600">Select a delivery location to see product availability and delivery options across India.</p>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="setDeliveryLocation('Mathura', '281406')" class="border border-gray-300 hover:border-atex-teal rounded p-2 text-left">
+                        <div class="font-bold text-gray-900">Mathura</div>
+                        <div class="text-gray-500">281406</div>
+                    </button>
+                    <button onclick="setDeliveryLocation('New Delhi', '110001')" class="border border-gray-300 hover:border-atex-teal rounded p-2 text-left">
+                        <div class="font-bold text-gray-900">New Delhi</div>
+                        <div class="text-gray-500">110001</div>
+                    </button>
+                    <button onclick="setDeliveryLocation('Bengaluru', '560001')" class="border border-gray-300 hover:border-atex-teal rounded p-2 text-left">
+                        <div class="font-bold text-gray-900">Bengaluru</div>
+                        <div class="text-gray-500">560001</div>
+                    </button>
+                    <button onclick="setDeliveryLocation('Mumbai', '400001')" class="border border-gray-300 hover:border-atex-teal rounded p-2 text-left">
+                        <div class="font-bold text-gray-900">Mumbai</div>
+                        <div class="text-gray-500">400001</div>
+                    </button>
+                </div>
+                <div class="border-t pt-3">
+                    <label class="block font-semibold text-gray-700 mb-1">Or enter an Indian pincode</label>
+                    <form onsubmit="handleCustomPincode(event)" class="flex gap-2">
+                        <input type="text" id="customCityInput" placeholder="City (e.g. Jaipur)" required class="w-1/2 border border-gray-300 rounded px-2.5 py-1.5 outline-none focus:border-atex-teal">
+                        <input type="text" id="customPinInput" placeholder="6-digit PIN" pattern="[0-9]{6}" maxlength="6" required class="w-1/2 border border-gray-300 rounded px-2.5 py-1.5 outline-none focus:border-atex-teal">
+                        <button type="submit" class="bg-atex-yellow hover:bg-atex-yellowHover text-atex-navy font-bold px-3 py-1.5 rounded">Apply</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. ACCOUNT & LISTS SIGN-IN MODAL -->
+    <div id="accountModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+        <div class="bg-white rounded-lg max-w-sm w-full shadow-2xl pointer-events-auto p-6">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-baseline">
+                    <span class="text-2xl font-extrabold text-atex-navy">atex</span>
+                    <span class="text-xs font-semibold text-gray-500 ml-0.5">.in</span>
+                </div>
+                <button onclick="closeAllOverlays()" class="text-gray-400 hover:text-gray-700"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 mb-1">Sign in or Create Account</h3>
+            <p class="text-xs text-gray-500 mb-4">Personalize your Atex shopping experience.</p>
+            <form onsubmit="handleAccountSignIn(event)" class="space-y-3 text-xs">
+                <div>
+                    <label class="block font-semibold text-gray-700 mb-1">Your Name</label>
+                    <input type="text" id="accountNameInput" placeholder="e.g. Aarav Sharma" required class="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-atex-teal">
+                </div>
+                <div>
+                    <label class="block font-semibold text-gray-700 mb-1">Email or Mobile Number</label>
+                    <input type="text" id="accountEmailInput" placeholder="aarav@example.com" required class="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-atex-teal">
+                </div>
+                <button type="submit" class="w-full bg-atex-yellow hover:bg-atex-yellowHover text-atex-navy font-bold py-2.5 rounded-lg shadow-sm transition">
+                    Continue
+                </button>
+            </form>
+            <div id="signOutSection" class="hidden mt-4 pt-3 border-t border-gray-200 text-center">
+                <button onclick="handleAccountSignOut()" class="text-xs text-red-600 hover:underline font-semibold">Sign Out of Atex</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. MULTI-STEP CHECKOUT MODAL -->
+    <div id="checkoutModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 pointer-events-none">
+        <div class="bg-white rounded-lg max-w-2xl w-full max-h-[92vh] overflow-y-auto thin-scrollbar shadow-2xl pointer-events-auto">
+            <!-- Header -->
+            <div class="bg-atex-navy text-white px-5 py-3.5 flex items-center justify-between sticky top-0 z-10">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl font-extrabold">atex<span class="text-xs font-normal text-gray-300">.in</span></span>
+                    <span class="text-gray-400">|</span>
+                    <span class="text-sm font-semibold">Secure Checkout</span>
+                </div>
+                <button onclick="closeAllOverlays()" class="text-gray-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+
+            <!-- Step Indicators -->
+            <div id="checkoutStepsBar" class="bg-gray-100 px-5 py-2.5 border-b border-gray-200 flex items-center justify-between text-xs font-semibold">
+                <span id="stepBadge1" class="text-atex-teal">1. Delivery Address</span>
+                <i class="fa-solid fa-chevron-right text-gray-400 text-[10px]"></i>
+                <span id="stepBadge2" class="text-gray-400">2. Payment Method</span>
+                <i class="fa-solid fa-chevron-right text-gray-400 text-[10px]"></i>
+                <span id="stepBadge3" class="text-gray-400">3. Review & Place Order</span>
+            </div>
+
+            <!-- Checkout Body -->
+            <div id="checkoutBody" class="p-5 sm:p-6">
+                <!-- Step 1: Delivery Address -->
+                <form id="checkoutStep1" onsubmit="goToCheckoutStep(2, event)" class="space-y-3 text-xs sm:text-sm">
+                    <h4 class="font-bold text-base text-gray-900">Enter a delivery address</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Full Name</label>
+                            <input type="text" id="chkFullName" required class="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-atex-teal">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Mobile Number</label>
+                            <input type="tel" id="chkPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10" required class="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-atex-teal">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Flat, House no., Building, Apartment</label>
+                        <input type="text" id="chkAddress" placeholder="e.g. 42, Krishna Nagar" required class="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-atex-teal">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Town / City</label>
+                            <input type="text" id="chkCity" required class="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-atex-teal">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Pincode</label>
+                            <input type="text" id="chkPincode" pattern="[0-9]{6}" maxlength="6" required class="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-atex-teal">
+                        </div>
+                    </div>
+                    <div class="pt-3 flex justify-end">
+                        <button type="submit" class="bg-atex-yellow hover:bg-atex-yellowHover text-atex-navy font-bold px-6 py-2.5 rounded-full shadow-sm">
+                            Use this address
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Step 2: Payment Method -->
+                <form id="checkoutStep2" onsubmit="goToCheckoutStep(3, event)" class="hidden space-y-3 text-xs sm:text-sm">
+                    <h4 class="font-bold text-base text-gray-900">Select a payment method</h4>
+                    <div class="space-y-2.5">
+                        <label class="flex items-start gap-3 p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-amber-50/40">
+                            <input type="radio" name="paymentMethod" value="UPI (GPay / PhonePe / Paytm)" checked class="mt-1">
+                            <div>
+                                <div class="font-bold text-gray-900">UPI Apps (Google Pay, PhonePe, Paytm)</div>
+                                <div class="text-xs text-gray-500">Instant payment using your UPI ID or QR</div>
+                            </div>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-amber-50/40">
+                            <input type="radio" name="paymentMethod" value="Credit / Debit Card" class="mt-1">
+                            <div>
+                                <div class="font-bold text-gray-900">Credit or Debit Card</div>
+                                <div class="text-xs text-gray-500">Visa, Mastercard, RuPay & Maestro supported</div>
+                            </div>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-amber-50/40">
+                            <input type="radio" name="paymentMethod" value="Net Banking" class="mt-1">
+                            <div>
+                                <div class="font-bold text-gray-900">Net Banking</div>
+                                <div class="text-xs text-gray-500">SBI, HDFC, ICICI, Axis & 40+ Indian banks</div>
+                            </div>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-amber-50/40">
+                            <input type="radio" name="paymentMethod" value="Cash on Delivery (COD)" class="mt-1">
+                            <div>
+                                <div class="font-bold text-gray-900">Cash on Delivery / Pay on Delivery</div>
+                                <div class="text-xs text-gray-500">Pay via cash or UPI scan when your parcel arrives</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="pt-3 flex items-center justify-between">
+                        <button type="button" onclick="goToCheckoutStep(1)" class="text-xs text-atex-teal hover:underline font-semibold">
+                            <i class="fa-solid fa-arrow-left mr-1"></i> Back to Address
+                        </button>
+                        <button type="submit" class="bg-atex-yellow hover:bg-atex-yellowHover text-atex-navy font-bold px-6 py-2.5 rounded-full shadow-sm">
+                            Continue to Review
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Step 3: Order Summary & Confirm -->
+                <div id="checkoutStep3" class="hidden space-y-4 text-xs sm:text-sm">
+                    <h4 class="font-bold text-base text-gray-900">Review your order</h4>
+                    <div class="bg-gray-50 rounded-lg p-3.5 border border-gray-200 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div>
+                            <span class="font-bold text-gray-800 block mb-0.5">Shipping to:</span>
+                            <p id="reviewAddressText" class="text-gray-600"></p>
+                        </div>
+                        <div>
+                            <span class="font-bold text-gray-800 block mb-0.5">Payment Method:</span>
+                            <p id="reviewPaymentText" class="text-gray-600"></p>
+                        </div>
+                    </div>
+                    <div id="reviewItemsList" class="divide-y divide-gray-200 max-h-44 overflow-y-auto border border-gray-200 rounded-lg px-3">
+                        <!-- Populated via JS -->
+                    </div>
+                    <div class="bg-amber-50/70 border border-amber-200 rounded-lg p-3.5 flex items-center justify-between">
+                        <div>
+                            <div class="text-xs text-gray-600">Total Payable Amount</div>
+                            <div id="reviewTotalAmount" class="text-xl font-extrabold text-red-700">₹0</div>
+                        </div>
+                        <button onclick="placeFinalOrder()" class="bg-atex-buy hover:bg-atex-buyHover text-atex-navy font-extrabold px-6 py-3 rounded-full shadow-md transition">
+                            Place Your Order
+                        </button>
+                    </div>
+                    <button type="button" onclick="goToCheckoutStep(2)" class="text-xs text-atex-teal hover:underline font-semibold">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> Change Payment Method
+                    </button>
+                </div>
+
+                <!-- Step 4: Order Confirmation Success Screen -->
+                <div id="checkoutSuccess" class="hidden text-center py-6 space-y-4">
+                    <div class="w-16 h-16 rounded-full bg-green-100 text-green-600 flex items-center justify-center mx-auto text-3xl animate-bounce">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-extrabold text-green-700">Order Placed, Thank You!</h4>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-1">Confirmation will be sent to your Atex account.</p>
+                        <p class="text-xs font-mono bg-gray-100 inline-block px-3 py-1 rounded mt-2 text-gray-800">Order ID: <strong id="confirmedOrderId">ATX-000000</strong></p>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-3 pt-2">
+                        <button onclick="closeAllOverlays(); openOrdersDrawer();" class="bg-atex-yellow hover:bg-atex-yellowHover text-atex-navy font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full">
+                            View in Returns & Orders
+                        </button>
+                        <button onclick="closeAllOverlays()" class="border border-gray-300 hover:bg-gray-100 text-gray-800 font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full">
+                            Continue Shopping
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== COMPLETE APPLICATION LOGIC ==================== -->
+    <script>
+        // ==================== 1. CATALOG DATASET (64 REALISTIC PRODUCTS ACROSS 8 CATEGORIES) ====================
+        const CATEGORIES = [
+            "Mobiles & Tablets",
+            "Electronics & Laptops",
+            "Fashion",
+            "Home & Kitchen",
+            "Appliances",
+            "Gaming",
+            "Books & Stationery",
+            "Beauty & Personal Care"
+        ];
+
+        // Curated high-reliability Unsplash category photo pools so every product loads cleanly with fallback
+        const CATEGORY_IMAGES = {
+            "Mobiles & Tablets": [
+                "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1585060544812-6b45742d762f?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1565849904461-04a58ad377e0?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1589739900243-4b52cd9b104e?auto=format&fit=crop&w=500&q=80"
+            ],
+            "Electronics & Laptops": [
+                "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=500&q=80"
+            ],
+            "Fashion": [
+                "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=500&q=80"
+            ],
+            "Home & Kitchen": [
+                "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1584990347449-a8f4f511099c?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1540574163026-643ea20ade25?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=500&q=80"
+            ],
+            "Appliances": [
+                "https://images.unsplash.com/photo-1585338107529-13afc5f02586?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1585659722983-3a675dabf23d?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1522338242992-e1a54906a8da?auto=format&fit=crop&w=500&q=80"
+            ],
+            "Gaming": [
+                "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1616588589676-62b3bd4ff6d2?auto=format&fit=crop&w=500&q=80"
+            ],
+            "Books & Stationery": [
+                "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1456735190827-d1262f71b8a3?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=500&q=80"
+            ],
+            "Beauty & Personal Care": [
+                "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=500&q=80",
+                "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=500&q=80"
+            ]
+        };
+
+        // 64 Detailed Realistic Products (8 per category)
+        const RAW_PRODUCTS = [
+            // 1. Mobiles & Tablets
+            { id: 101, name: "Atex OnePro 5G (Titanium Black, 12GB RAM, 256GB) | Snapdragon 8 Gen 3, 120Hz AMOLED", brand: "Atex Mobile", cat: "Mobiles & Tablets", price: 54999, mrp: 69999, rating: 4.7, reviews: 4820, assured: true, inStock: true, specs: ["6.7-inch LTPO 120Hz AMOLED", "50MP Sony LYT-808 OIS Camera", "5400mAh Battery + 100W SuperVOOC", "IP68 Water & Dust Resistance"] },
+            { id: 102, name: "Galaxy Nova S24 Ultra 5G (Phantom Silver, 12GB, 512GB) with Built-in Stylus", brand: "NovaTech", cat: "Mobiles & Tablets", price: 114999, mrp: 134999, rating: 4.8, reviews: 3190, assured: true, inStock: true, specs: ["200MP Quad Telephoto Camera", "Titanium Frame + Gorilla Armor", "6.8-inch QHD+ Dynamic Display", "7 Years OS & Security Updates"] },
+            { id: 103, name: "iSlate Air M2 11-inch Wi-Fi Tablet (Space Grey, 128GB) | Liquid Retina Display", brand: "Appleton", cat: "Mobiles & Tablets", price: 57900, mrp: 64900, rating: 4.8, reviews: 2150, assured: true, inStock: true, specs: ["Appleton M2 8-Core Chip", "11-inch Liquid Retina True Tone", "12MP Landscape Ultra Wide Front", "Touch ID & Wi-Fi 6E"] },
+            { id: 104, name: "Redmi Note 14 Pro+ 5G (Champagne Gold, 8GB, 256GB) | 200MP OIS Camera", brand: "Redmi", cat: "Mobiles & Tablets", price: 27999, mrp: 33999, rating: 4.4, reviews: 8940, assured: true, inStock: true, specs: ["Curved 1.5K 120Hz AMOLED", "120W HyperCharge in Box", "IP68 Waterproof Rating", "Corning Gorilla Glass Victus 2"] },
+            { id: 105, name: "PixelCraft 9 Pro 5G (Obsidian, 16GB RAM, 256GB) | AI Camera & Super Actua Display", brand: "PixelCraft", cat: "Mobiles & Tablets", price: 89999, mrp: 109999, rating: 4.6, reviews: 1420, assured: true, inStock: true, specs: ["Tensor G4 AI Processor", "50MP + 48MP + 48MP Triple Pro", "3000 nits Peak Brightness", "24+ Hour Adaptive Battery"] },
+            { id: 106, name: "Atex Tab Pad 6 (Mist Blue, 8GB RAM, 256GB) | 144Hz 2.8K Display, Dolby Atmos", brand: "Atex Mobile", cat: "Mobiles & Tablets", price: 24999, mrp: 34999, rating: 4.5, reviews: 3760, assured: true, inStock: true, specs: ["11-inch 2.8K 144Hz Display", "Quad Speakers with Dolby Atmos", "8840mAh All-Day Battery", "Metal Unibody Design"] },
+            { id: 107, name: "Narzo Blaze 5G (Speed Green, 6GB RAM, 128GB) | 5000mAh Battery, 45W Fast Charge", brand: "Narzo", cat: "Mobiles & Tablets", price: 13499, mrp: 17999, rating: 4.2, reviews: 11230, assured: true, inStock: true, specs: ["Dimensity 6300 5G Chipset", "120Hz Eye-Comfort Display", "50MP AI Dual Camera", "7.69mm Ultra-Slim Body"] },
+            { id: 108, name: "Moto Edge 50 Fusion 5G (Marshmallow Blue, 12GB, 256GB) | Vegan Leather Finish", brand: "Moto", cat: "Mobiles & Tablets", price: 22999, mrp: 27999, rating: 4.4, reviews: 5410, assured: false, inStock: true, specs: ["144Hz 3D Curved pOLED", "Sony LYTIA 700C OIS Sensor", "68W TurboPower Charger Included", "IP68 Underwater Protection"] },
+
+            // 2. Electronics & Laptops
+            { id: 201, name: "AtexBook Pro 16 (2026) Intel Core Ultra 7, 16GB DDR5, 1TB NVMe SSD, 2.5K 120Hz", brand: "Atex Computing", cat: "Electronics & Laptops", price: 84990, mrp: 109990, rating: 4.7, reviews: 1890, assured: true, inStock: true, specs: ["Intel Core Ultra 7 155H", "16-inch 2560x1600 100% sRGB", "1.65kg Aluminum Chassis", "Backlit Keyboard + Fingerprint"] },
+            { id: 202, name: "SoundCore QuietComfort Ultra Wireless ANC Headphones with Spatial Audio (Black)", brand: "SoundCore", cat: "Electronics & Laptops", price: 21990, mrp: 29990, rating: 4.6, reviews: 6430, assured: true, inStock: true, specs: ["World-Class Active Noise Cancellation", "Up to 30 Hours Battery Life", "Multipoint Bluetooth 5.3", "Plush Memory Foam Earcups"] },
+            { id: 203, name: "MacBook Air 13-inch M3 Chip (Midnight, 16GB Unified Memory, 512GB SSD)", brand: "Appleton", cat: "Electronics & Laptops", price: 124900, mrp: 134900, rating: 4.9, reviews: 4120, assured: true, inStock: true, specs: ["Appleton M3 8-Core CPU / 10-Core GPU", "13.6-inch Liquid Retina Display", "Up to 18 Hours Battery Life", "MagSafe 3 + Dual Thunderbolt"] },
+            { id: 204, name: "Chronos Watch Ultra 2 AMOLED Smartwatch with Bluetooth Calling, GPS & Titanium Case", brand: "Chronos", cat: "Electronics & Laptops", price: 4999, mrp: 9999, rating: 4.3, reviews: 14520, assured: true, inStock: true, specs: ["1.96-inch Always-On AMOLED", "Built-in Dual-Band GPS", "100+ Sports Modes & SpO2", "10-Day Battery Backup"] },
+            { id: 205, name: "ViewMaster 27-inch 4K UHD IPS Monitor (USB-C 65W PD, HDR400, Height Adjustable)", brand: "ViewMaster", cat: "Electronics & Laptops", price: 26499, mrp: 36000, rating: 4.6, reviews: 2310, assured: true, inStock: true, specs: ["3840x2160 4K IPS Panel", "99% sRGB Factory Calibrated", "Single-Cable USB-C 65W Charging", "Pivot, Tilt & Swivel Ergonomic Stand"] },
+            { id: 206, name: "Lumix Alpha ZV-E10 Mirrorless Vlog Camera with 16-50mm Power Zoom Lens", brand: "Lumix", cat: "Electronics & Laptops", price: 58990, mrp: 69990, rating: 4.7, reviews: 980, assured: true, inStock: true, specs: ["24.2MP APS-C Exmor CMOS Sensor", "4K 30p Oversampled Video", "Real-time Eye Autofocus", "Directional 3-Capsule Mic"] },
+            { id: 207, name: "BoomBox 360 Portable Waterproof Bluetooth Speaker (40W Deep Bass, 24H Playtime)", brand: "SoundCore", cat: "Electronics & Laptops", price: 6499, mrp: 10999, rating: 4.5, reviews: 9320, assured: true, inStock: true, specs: ["40W Dual Passive Radiators", "IP67 Waterproof & Floatable", "PartyCast 2.0 Stereo Pairing", "Built-in Powerbank USB Out"] },
+            { id: 208, name: "ThinkBook 14 Gen 7 Ryzen 7 7735HS (16GB RAM, 512GB SSD, Windows 11 + Office)", brand: "LenoTech", cat: "Electronics & Laptops", price: 52990, mrp: 72990, rating: 4.4, reviews: 3410, assured: false, inStock: true, specs: ["AMD Ryzen 7 7735HS Octa-Core", "14-inch WUXGA Anti-Glare IPS", "MIL-STD-810H Military Grade", "Rapid Charge Pro (50% in 30m)"] },
+
+            // 3. Fashion
+            { id: 301, name: "AeroStride Men's Ultralight Breathable Running & Training Sneakers (Crimson/White)", brand: "AeroStride", cat: "Fashion", price: 2499, mrp: 4999, rating: 4.4, reviews: 7820, assured: true, inStock: true, specs: ["Nitrogen-Infused Cushion Midsole", "Engineered Air-Mesh Upper", "High-Traction Carbon Rubber Outsole", "Featherweight 220g Design"] },
+            { id: 302, name: "UrbanThread Men's 100% Supima Cotton Solid Crew Neck T-Shirt (Pack of 3)", brand: "UrbanThread", cat: "Fashion", price: 1199, mrp: 2399, rating: 4.3, reviews: 15430, assured: true, inStock: true, specs: ["100% Extra-Long Staple Supima Cotton", "Bio-Washed Anti-Shrink Fabric", "200 GSM Breathable Comfort", "Regular Tailored Fit"] },
+            { id: 303, name: "VogueCraft Women's Structured Vegan Leather Tote Handbag with Laptop Sleeve", brand: "VogueCraft", cat: "Fashion", price: 1899, mrp: 3999, rating: 4.5, reviews: 4210, assured: true, inStock: true, specs: ["Fits up to 15.6-inch Laptop", "Water-Resistant Pebble Faux Leather", "3 Compartments + Zippered Pockets", "Detachable Crossbody Strap"] },
+            { id: 304, name: "RayShield Polarized Classic Aviator Sunglasses (UV400 Protection, Gunmetal Frame)", brand: "RayShield", cat: "Fashion", price: 1499, mrp: 3499, rating: 4.4, reviews: 6190, assured: true, inStock: true, specs: ["100% UV400 Polarized TAC Lenses", "Anti-Glare Driving Clarity", "Lightweight Stainless Steel Frame", "Includes Hard Case & Microfiber Cloth"] },
+            { id: 305, name: "NomadPro 32L Water-Resistant Anti-Theft Laptop Backpack with USB Charging Port", brand: "NomadPro", cat: "Fashion", price: 1699, mrp: 3599, rating: 4.6, reviews: 19240, assured: true, inStock: true, specs: ["Padded 17-inch Laptop Compartment", "Hidden Anti-Theft Back Pocket", "Luggage Trolley Sleeve", "1-Year Atex Warranty"] },
+            { id: 306, name: "AlpineEdge Men's All-Weather Windproof Bomber Jacket (Olive Green)", brand: "AlpineEdge", cat: "Fashion", price: 2299, mrp: 4599, rating: 4.3, reviews: 3180, assured: false, inStock: true, specs: ["Water-Repellent Micro-Twill Shell", "Soft Fleece Inner Lining", "Ribbed Cuffs & Hem", "4 Utility Pockets"] },
+            { id: 307, name: "Timexia Analog Chronograph Stainless Steel Dress Watch for Men (Sapphire Blue)", brand: "Timexia", cat: "Fashion", price: 3799, mrp: 6995, rating: 4.5, reviews: 5120, assured: true, inStock: true, specs: ["Japanese Quartz Movement", "50m Water Resistance", "Scratch-Resistant Mineral Glass", "2-Year Manufacturer Warranty"] },
+            { id: 308, name: "CloudWalk Women's Cushioned Slip-On Walking Shoes (Pastel Rose)", brand: "CloudWalk", cat: "Fashion", price: 1599, mrp: 2999, rating: 4.2, reviews: 4890, assured: true, inStock: true, specs: ["Memory Foam Yoga-Mat Insole", "Stretchable Knit Slip-On Collar", "Anti-Skid EVA Sole", "Machine Washable"] },
+
+            // 4. Home & Kitchen
+            { id: 401, name: "BaristaPro 20-Bar Espresso & Cappuccino Coffee Maker with Steam Milk Frother", brand: "BaristaPro", cat: "Home & Kitchen", price: 9499, mrp: 14999, rating: 4.5, reviews: 3640, assured: true, inStock: true, specs: ["20-Bar Italian ULKA Pressure Pump", "1.5L Removable Transparent Tank", "Swivel Stainless Steel Frothing Wand", "Cup Warmer Top Plate"] },
+            { id: 402, name: "ChefCraft Tri-Ply Stainless Steel Cookware Set (Kadhai, Frypan & Saucepan - 5 Pc)", brand: "ChefCraft", cat: "Home & Kitchen", price: 3499, mrp: 6499, rating: 4.6, reviews: 8420, assured: true, inStock: true, specs: ["3-Layer Food Grade 304 Steel", "Induction & Gas Stove Compatible", "Riveted Stay-Cool Handles", "Even Heat Distribution"] },
+            { id: 403, name: "Lumina Minimalist Wooden Tripod Floor Lamp with Warm LED Bulb (Jute Shade)", brand: "Lumina Home", cat: "Home & Kitchen", price: 2199, mrp: 4499, rating: 4.4, reviews: 2950, assured: true, inStock: true, specs: ["Seasoned Teak Wood Tripod Base", "Handcrafted Textured Linen Shade", "Foot-Switch Control + 9W Warm Bulb", "58-inch Living Room Height"] },
+            { id: 404, name: "PureSleep 400 Thread Count 100% Egyptian Cotton King Bedsheet with 2 Pillow Covers", brand: "PureSleep", cat: "Home & Kitchen", price: 1499, mrp: 2999, rating: 4.5, reviews: 12300, assured: true, inStock: true, specs: ["108x108 inch Super King Size", "Sateen Weave Hotel Luxury Feel", "Fade-Resistant Eco Dyes", "Breathable All-Season Cotton"] },
+            { id: 405, name: "ErgoRest Orthopedic Memory Foam Cervical Pillow for Neck & Shoulder Pain Relief", brand: "ErgoRest", cat: "Home & Kitchen", price: 1299, mrp: 2799, rating: 4.3, reviews: 9870, assured: true, inStock: true, specs: ["High-Density CertiPUR Memory Foam", "Dual-Height Contour Design", "Removable Bamboo Cooling Cover", "Ideal for Back & Side Sleepers"] },
+            { id: 406, name: "Borosil Glass Airtight Kitchen Storage Containers Set (18 Pieces, Microwave Safe)", brand: "KitchenMate", cat: "Home & Kitchen", price: 1799, mrp: 3299, rating: 4.6, reviews: 7110, assured: true, inStock: true, specs: ["100% Borosilicate Tough Glass", "Silicone Gasket Leakproof Lids", "Freezer, Microwave & Oven Safe", "BPA-Free & Odorless"] },
+            { id: 407, name: "AquaPure Copper-Infused Insulated Stainless Steel Water Bottle (1000ml, Pack of 2)", brand: "AquaPure", cat: "Home & Kitchen", price: 999, mrp: 1999, rating: 4.4, reviews: 16400, assured: true, inStock: true, specs: ["24 Hours Hot & Cold Vacuum Insulation", "304 Food-Grade Rust-Free Steel", "Sweat-Free Matte Powder Coating", "1-Year Warranty"] },
+            { id: 408, name: "NordicNest Velvet Accent Lounge Chair with Gold Metal Legs (Emerald Green)", brand: "NordicNest", cat: "Home & Kitchen", price: 6999, mrp: 11999, rating: 4.5, reviews: 840, assured: false, inStock: true, specs: ["Plush Stain-Resistant Velvet", "High-Resilience Foam Cushion", "150 kg Weight Capacity", "10-Minute Easy Assembly"] },
+
+            // 5. Appliances
+            { id: 501, name: "CoolBreeze 1.5 Ton 5 Star AI Inverter Split AC (Copper Condenser, 4-in-1 Convertible)", brand: "CoolBreeze", cat: "Appliances", price: 38990, mrp: 55990, rating: 4.5, reviews: 5210, assured: true, inStock: true, specs: ["5 Star ISEER 5.20 Energy Rating", "100% Grooved Copper Condenser", "Cools even at 52°C Ambient", "PM 2.5 Anti-Viral Dust Filter"] },
+            { id: 502, name: "CrispFry Digital 6.5L Touch Air Fryer with See-Through Window (1700W, 8 Presets)", brand: "CrispFry", cat: "Appliances", price: 5499, mrp: 9995, rating: 4.6, reviews: 11420, assured: true, inStock: true, specs: ["360° Rapid Air Circulation (90% Less Oil)", "Illuminated Viewing Window", "Dishwasher-Safe Non-Stick Basket", "Auto Shut-Off & Shake Reminder"] },
+            { id: 503, name: "RoboSweep S8 LiDAR Laser Navigation Robot Vacuum & Mop (5000Pa Suction, App Control)", brand: "RoboSweep", cat: "Appliances", price: 24999, mrp: 39999, rating: 4.5, reviews: 2890, assured: true, inStock: true, specs: ["360° LiDAR Multi-Floor Mapping", "5000Pa HyperForce Suction", "Electronic Controlled Water Tank", "Works with Alexa & Google Home"] },
+            { id: 504, name: "FrostGuard 260L 3 Star Frost-Free Double Door Convertible Refrigerator (Brushed Steel)", brand: "FrostGuard", cat: "Appliances", price: 25490, mrp: 34990, rating: 4.4, reviews: 4180, assured: true, inStock: true, specs: ["Convertible Freezer-to-Fridge Mode", "Digital Inverter Compressor (10Y Warranty)", "Stabilizer-Free Operation (100V-300V)", "Toughened Glass Shelves"] },
+            { id: 505, name: "WashPro 8 Kg 5 Star Front Load Washing Machine with In-Built Heater & Steam Wash", brand: "WashPro", cat: "Appliances", price: 31990, mrp: 44990, rating: 4.6, reviews: 3760, assured: true, inStock: true, specs: ["1400 RPM High-Speed Spin", "Hygiene Steam Removes 99.9% Allergens", "BLDC Brushless Inverter Motor", "15 Quick Wash Program"] },
+            { id: 506, name: "PureAir H13 True HEPA Air Purifier for Home & Bedroom (Covers 550 sq.ft, AQI Display)", brand: "PureAir", cat: "Appliances", price: 8999, mrp: 14999, rating: 4.5, reviews: 6320, assured: true, inStock: true, specs: ["3-Stage H13 Medical-Grade HEPA", "Removes 99.97% PM2.5, Smoke & Pollen", "Real-Time Laser PM2.5 Color Ring", "22dB Whisper-Quiet Sleep Mode"] },
+            { id: 507, name: "MicroChef 28L Convection Microwave Oven with Starter Kit & 101 Auto-Cook Menus", brand: "MicroChef", cat: "Appliances", price: 11490, mrp: 16490, rating: 4.4, reviews: 4920, assured: true, inStock: true, specs: ["Baking, Grilling, Reheating & Defrost", "Stainless Steel Cavity", "Child Safety Lock", "1-Year Comprehensive + 3Y Magnetron"] },
+            { id: 508, name: "Dyson-Style Cordless Stick Vacuum Cleaner (35KPa Suction, Wall Dock, 45m Runtime)", brand: "RoboSweep", cat: "Appliances", price: 12999, mrp: 21999, rating: 4.3, reviews: 1940, assured: false, inStock: false, specs: ["LED Headlight Floor Brush", "Detachable 2500mAh Battery Pack", "5-Layer Cyclone Filtration", "Converts to Handheld Car Vacuum"] },
+
+            // 6. Gaming
+            { id: 601, name: "PlayStation 5 Slim Disc Edition Console (1TB SSD, DualSense Wireless Controller)", brand: "PlayStation", cat: "Gaming", price: 54990, mrp: 54990, rating: 4.9, reviews: 9840, assured: true, inStock: true, specs: ["Ultra-High Speed 1TB NVMe SSD", "4K 120Hz & Ray Tracing Support", "Haptic Feedback & Adaptive Triggers", "Includes ASTRO's PLAYROOM"] },
+            { id: 602, name: "KeyChronix K8 Pro Wireless Mechanical Gaming Keyboard (Hot-Swappable, RGB, Aluminum)", brand: "KeyChronix", cat: "Gaming", price: 7499, mrp: 10999, rating: 4.7, reviews: 3120, assured: true, inStock: true, specs: ["Pre-Lubed Tactile Brown Switches", "QMK/VIA Custom Key Remapping", "Mac & Windows Keycaps Included", "Bluetooth 5.1 + USB-C Wired"] },
+            { id: 603, name: "ViperPro Ultralight Wireless Gaming Mouse (58g, 26K DPI Optical Sensor, 80H Battery)", brand: "ViperPro", cat: "Gaming", price: 4299, mrp: 6999, rating: 4.6, reviews: 4510, assured: true, inStock: true, specs: ["58g Esports Featherweight Shell", "26,000 DPI Zero-Latency Sensor", "90M-Click Optical Switches", "PTFE Virgin Grade Glide Feet"] },
+            { id: 604, name: "HyperSound 7.1 Surround Wireless Gaming Headset with Detachable Noise-Cancelling Mic", brand: "HyperSound", cat: "Gaming", price: 5999, mrp: 8999, rating: 4.5, reviews: 5830, assured: true, inStock: true, specs: ["50mm Neodymium Titanium Drivers", "2.4GHz Low-Latency USB Dongle", "35-Hour Continuous Playtime", "Compatible with PC, PS5 & Switch"] },
+            { id: 605, name: "Xbox Wireless Controller (Velocity Green) with Textured Grip & USB-C Cable", brand: "Xbox", cat: "Gaming", price: 5390, mrp: 6590, rating: 4.7, reviews: 7210, assured: true, inStock: true, specs: ["Hybrid D-Pad & Textured Triggers", "Dedicated Share Button", "Xbox Wireless + Bluetooth", "Works on Console, PC & Mobile"] },
+            { id: 606, name: "ApexChair Ergonomic Racing Gaming Chair with Lumbar Massage & 4D Armrests", brand: "ApexChair", cat: "Gaming", price: 14999, mrp: 24999, rating: 4.4, reviews: 2670, assured: true, inStock: true, specs: ["165° Recline + Retractable Footrest", "Breathable PU Leather + Suede", "Class-4 Heavy Duty Gas Lift", "150 kg Max Load Capacity"] },
+            { id: 607, name: "ASUS ROG Ally Z1 Extreme Handheld Gaming PC (16GB LPDDR5, 512GB SSD, 120Hz FHD)", brand: "ROG", cat: "Gaming", price: 49990, mrp: 69990, rating: 4.6, reviews: 1840, assured: true, inStock: true, specs: ["AMD Ryzen Z1 Extreme (8.6 Teraflops)", "7-inch 1080p 120Hz FreeSync Display", "Windows 11 - Play Steam, Xbox & Epic", "Zero-Gravity Dual-Fan Cooling"] },
+            { id: 608, name: "RGB Extended XXL Desk Mat (900x400x4mm, Micro-Weave Speed Surface, Non-Slip Base)", brand: "ViperPro", cat: "Gaming", price: 899, mrp: 1799, rating: 4.4, reviews: 11200, assured: true, inStock: true, specs: ["14 RGB Lighting Modes", "Water-Resistant Micro-Textured Cloth", "Braided Detachable USB Cable", "Anti-Fray Stitched Edges"] },
+
+            // 7. Books & Stationery
+            { id: 701, name: "Atomic Habits by James Clear (International Bestseller Paperback - Tiny Changes, Remarkable Results)", brand: "Penguin Random House", cat: "Books & Stationery", price: 449, mrp: 799, rating: 4.8, reviews: 42150, assured: true, inStock: true, specs: ["320 Pages | English Paperback", "#1 New York Times Bestseller", "Practical 4-Law Habit Framework", "Original Authorized Indian Edition"] },
+            { id: 702, name: "The Psychology of Money by Morgan Housel (Deluxe Edition Paperback)", brand: "Jaico Publishing", cat: "Books & Stationery", price: 329, mrp: 499, rating: 4.7, reviews: 38900, assured: true, inStock: true, specs: ["256 Pages | Timeless Lessons on Wealth", "19 Short Stories on Financial Behavior", "Global Phenomenon (4M+ Copies Sold)", "Crisp Off-White Paper Stock"] },
+            { id: 703, name: "Deep Work: Rules for Focused Success in a Distracted World by Cal Newport", brand: "Hachette India", cat: "Books & Stationery", price: 399, mrp: 599, rating: 4.6, reviews: 14200, assured: true, inStock: true, specs: ["304 Pages | Productivity Classic", "Actionable Digital Minimalism Rules", "Paperback English Edition", "Ideal for Students & Professionals"] },
+            { id: 704, name: "Moleskine Classic Hardcover Ruled Notebook (Large, 240 Pages, Black, 100 GSM)", brand: "Moleskine", cat: "Books & Stationery", price: 1199, mrp: 1699, rating: 4.7, reviews: 5320, assured: true, inStock: true, specs: ["240 Acid-Free Ivory Pages", "Elastic Closure & Ribbon Bookmark", "Expandable Inner Back Pocket", "Lies Flat at 180 Degrees"] },
+            { id: 705, name: "Parker Vector Gold Trim Fountain & Rollerball Pen Gift Set (Stainless Steel)", brand: "Parker", cat: "Books & Stationery", price: 749, mrp: 1100, rating: 4.5, reviews: 8910, assured: true, inStock: true, specs: ["Brushed Stainless Steel Barrel", "Quink Ink Cartridge + Refill Included", "Presented in Premium Gift Box", "Smooth Fine-Nib Writing"] },
+            { id: 706, name: "Ikigai: The Japanese Secret to a Long and Happy Life (Hardcover Gift Edition)", brand: "Penguin", cat: "Books & Stationery", price: 379, mrp: 599, rating: 4.6, reviews: 29400, assured: true, inStock: true, specs: ["208 Pages | Hardcover Illustrated", "Insights from Okinawa Centenarians", "Bestselling Mindfulness Guide", "Gift-Ready Linen Spine"] },
+            { id: 707, name: "Artisan 72 Dual-Tip Alcohol Brush & Fine Liner Markers Set with Carry Case", brand: "Artisan Studio", cat: "Books & Stationery", price: 1499, mrp: 2999, rating: 4.5, reviews: 4120, assured: true, inStock: true, specs: ["72 Vibrant Blendable Colors", "Flexible Brush + Fine Detail Tips", "Color-Coded Caps + Zippered Case", "Non-Toxic Fast-Drying Ink"] },
+            { id: 708, name: "Sapiens: A Brief History of Humankind by Yuval Noah Harari (Paperback)", brand: "Vintage", cat: "Books & Stationery", price: 479, mrp: 699, rating: 4.7, reviews: 31500, assured: false, inStock: true, specs: ["512 Pages | International Bestseller", "Translated into 65 Languages", "Illustrated Maps & Timelines", "Paperback Edition"] },
+
+            // 8. Beauty & Personal Care
+            { id: 801, name: "DermaGlow 10% Niacinamide + 1% Zinc PCA Face Serum for Blemish & Oil Control (30ml)", brand: "DermaGlow", cat: "Beauty & Personal Care", price: 499, mrp: 699, rating: 4.5, reviews: 18420, assured: true, inStock: true, specs: ["Fragrance-Free & Non-Comedogenic", "Fades Acne Marks & Minimizes Pores", "Dermatologically Tested", "Suitable for All Skin Types"] },
+            { id: 802, name: "SunShield SPF 50+ PA++++ Ultra-Light Matte Gel Sunscreen (No White Cast, 50g)", brand: "SunShield", cat: "Beauty & Personal Care", price: 449, mrp: 649, rating: 4.6, reviews: 22190, assured: true, inStock: true, specs: ["Broad Spectrum UVA/UVB + Blue Light", "Water-Light Fast-Absorbing Gel", "Enriched with Hyaluronic Acid & Ceramides", "Zero White Cast on Indian Skin Tones"] },
+            { id: 803, name: "Braun All-in-One Series 7 Trimmer & Grooming Kit for Men (12-in-1, Waterproof)", brand: "Braun", cat: "Beauty & Personal Care", price: 3499, mrp: 5499, rating: 4.6, reviews: 9430, assured: true, inStock: true, specs: ["Lifetime Sharp Metal Blades", "100 Minutes Li-Ion Cordless Runtime", "100% Waterproof Wet & Dry Use", "Includes Travel Pouch & Charging Stand"] },
+            { id: 804, name: "SilkMist Professional Ionic Hair Dryer with Diffuser & Concentrator (2200W AC Motor)", brand: "SilkMist", cat: "Beauty & Personal Care", price: 1899, mrp: 3299, rating: 4.4, reviews: 6780, assured: true, inStock: true, specs: ["Negative Ion Frizz-Free Technology", "3 Heat & 2 Speed Settings + Cool Shot", "Salon-Grade Long-Life AC Motor", "2.5m Swivel Power Cord"] },
+            { id: 805, name: "Oud Royale Eau De Parfum Luxury Long-Lasting Fragrance (100ml, Woody & Amber)", brand: "Maison Noir", cat: "Beauty & Personal Care", price: 1299, mrp: 2499, rating: 4.5, reviews: 5120, assured: true, inStock: true, specs: ["25% High Perfume Oil Concentration", "10+ Hours Lasting Sillage", "Notes of Agarwood, Saffron & Bergamot", "IFRA Certified Skin Safe"] },
+            { id: 806, name: "SonicClean Pro Rechargeable Electric Toothbrush with 4 DuPont Brush Heads & Travel Case", brand: "SonicClean", cat: "Beauty & Personal Care", price: 1599, mrp: 2999, rating: 4.5, reviews: 7890, assured: true, inStock: true, specs: ["40,000 Micro-Brushes Per Minute", "5 Brushing Modes + 2-Min Smart Timer", "45-Day Battery on Single USB-C Charge", "IPX7 Full Body Waterproof"] },
+            { id: 807, name: "HydraLock Ceramide & Hyaluronic Acid Barrier Repair Moisturizer Cream (100g)", brand: "DermaGlow", cat: "Beauty & Personal Care", price: 399, mrp: 599, rating: 4.6, reviews: 13400, assured: true, inStock: true, specs: ["5 Essential Ceramides + Oat Extract", "72-Hour Deep Hydration", "Repairs Compromised Skin Barrier", "Silicone & Paraben Free"] },
+            { id: 808, name: "VelvetMatte Transfer-Proof Liquid Lipstick Trio Gift Box (Nude, Berry & Crimson)", brand: "LuxeBeauty", cat: "Beauty & Personal Care", price: 799, mrp: 1499, rating: 4.3, reviews: 4610, assured: false, inStock: true, specs: ["12-Hour Smudge-Proof Comfort Wear", "Infused with Vitamin E & Jojoba Oil", "100% Vegan & Cruelty-Free", "Rich One-Swipe Pigmentation"] }
+        ];
+
+        // Attach reliable images with fallback handler to all 64 products
+        const PRODUCTS = RAW_PRODUCTS.map((item, idx) => {
+            const catPool = CATEGORY_IMAGES[item.cat] || CATEGORY_IMAGES["Electronics & Laptops"];
+            const image = catPool[idx % catPool.length];
+            const discount = Math.round(((item.mrp - item.price) / item.mrp) * 100);
+            return { ...item, image, discount };
+        });
+
+        // ==================== 2. APPLICATION STATE & LOCALSTORAGE ====================
+        const STORAGE_KEYS = {
+            CART: 'atex_cart_v1',
+            WISHLIST: 'atex_wishlist_v1',
+            ORDERS: 'atex_orders_v1',
+            LOCATION: 'atex_location_v1',
+            USER: 'atex_user_v1'
+        };
+
+        let state = {
+            cart: JSON.parse(localStorage.getItem(STORAGE_KEYS.CART)) || [],
+            wishlist: JSON.parse(localStorage.getItem(STORAGE_KEYS.WISHLIST)) || [],
+            orders: JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS)) || [],
+            location: JSON.parse(localStorage.getItem(STORAGE_KEYS.LOCATION)) || { city: 'Mathura', pincode: '281406' },
+            user: JSON.parse(localStorage.getItem(STORAGE_KEYS.USER)) || null,
+            promo: null, // { code, type: 'percent'|'flat', value }
+            lang: 'EN',
+            filters: {
+                category: 'All',
+                search: '',
+                maxPrice: 150000,
+                minRating: 0,
+                assuredOnly: false,
+                inStockOnly: false,
+                dealsOnly: false,
+                sort: 'featured'
+            }
+        };
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart));
+            localStorage.setItem(STORAGE_KEYS.WISHLIST, JSON.stringify(state.wishlist));
+            localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(state.orders));
+            localStorage.setItem(STORAGE_KEYS.LOCATION, JSON.stringify(state.location));
+            localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(state.user));
+        }
+
+        // Helper: Format Indian Rupees (₹1,24,999)
+        function formatINR(num) {
+            return '₹' + Math.round(num).toLocaleString('en-IN');
+        }
+
+        // Helper: Render Star Icons
+        function renderStars(rating) {
+            const full = Math.floor(rating);
+            const half = rating % 1 >= 0.4;
+            let html = '';
+            for (let i = 0; i < 5; i++) {
+                if (i < full) html += '<i class="fa-solid fa-star text-atex-amber"></i>';
+                else if (i === full && half) html += '<i class="fa-solid fa-star-half-stroke text-atex-amber"></i>';
+                else html += '<i class="fa-regular fa-star text-atex-amber"></i>';
+            }
+            return html;
+        }
+
+        // Helper: Delivery Date Estimate
+        function getDeliveryEstimate(assured) {
+            const d = new Date();
+            d.setDate(d.getDate() + (assured ? 2 : 4));
+            return d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+        }
+
+        // ==================== 3. HERO CAROUSEL LOGIC ====================
+        let currentHeroIdx = 0;
+        let heroTimer = null;
+
+        function showHeroSlide(index) {
+            const slides = document.querySelectorAll('.hero-slide');
+            if (!slides.length) return;
+            currentHeroIdx = (index + slides.length) % slides.length;
+            slides.forEach((slide, i) => {
+                if (i === currentHeroIdx) {
+                    slide.classList.remove('opacity-0', 'pointer-events-none');
+                    slide.classList.add('opacity-100');
+                } else {
+                    slide.classList.add('opacity-0', 'pointer-events-none');
+                    slide.classList.remove('opacity-100');
+                }
+            });
+        }
+
+        function nextHeroSlide() {
+            showHeroSlide(currentHeroIdx + 1);
+            resetHeroAutoPlay();
+        }
+
+        function prevHeroSlide() {
+            showHeroSlide(currentHeroIdx - 1);
+            resetHeroAutoPlay();
+        }
+
+        function resetHeroAutoPlay() {
+            clearInterval(heroTimer);
+            heroTimer = setInterval(() => showHeroSlide(currentHeroIdx + 1), 5500);
+        }
+
+        // ==================== 4. INITIALIZATION & SIDEBAR SETUP ====================
+        function initApp() {
+            populateCategoryLists();
+            renderDealsStrip();
+            updateLocationUI();
+            updateUserUI();
+            updateHeaderBadges();
+            applyFilters();
+            resetHeroAutoPlay();
+
+            // Close autocomplete when clicking outside
+            document.addEventListener('click', (e) => {
+                const sugg = document.getElementById('searchSuggestions');
+                const input = document.getElementById('searchInput');
+                if (sugg && !sugg.contains(e.target) && e.target !== input) {
+                    sugg.classList.add('hidden');
+                }
+            });
+        }
+
+        function populateCategoryLists() {
+            const sidebarList = document.getElementById('sidebarCategoryList');
+            const mobileList = document.getElementById('mobileDrawerCategories');
+            const allCats = ['All', ...CATEGORIES];
+
+            sidebarList.innerHTML = allCats.map(cat => `
+                <li>
+                    <button onclick="selectCategory('${cat}')"
+                        class="cat-sidebar-btn w-full text-left py-1 px-1.5 rounded transition ${state.filters.category === cat ? 'font-bold text-atex-teal bg-teal-50/70' : 'text-gray-700 hover:text-atex-tealHover'}">
+                        ${cat === 'All' ? 'All Departments' : cat}
+                    </button>
+                </li>
+            `).join('');
+
+            mobileList.innerHTML = CATEGORIES.map(cat => `
+                <li>
+                    <button onclick="selectCategory('${cat}'); closeAllOverlays(); scrollToCatalog();" class="w-full text-left flex items-center justify-between py-0.5 hover:text-atex-teal">
+                        <span>${cat}</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-gray-400"></i>
+                    </button>
+                </li>
+            `).join('');
+        }
+
+        function renderDealsStrip() {
+            const strip = document.getElementById('dealsStrip');
+            const topDeals = [...PRODUCTS].filter(p => p.discount >= 35).slice(0, 12);
+            strip.innerHTML = topDeals.map(p => `
+                <div onclick="openProductDetail(${p.id})" class="w-44 sm:w-52 shrink-0 cursor-pointer group border border-gray-100 hover:border-gray-300 rounded-md p-2.5 transition bg-white">
+                    <div class="h-36 bg-gray-50 rounded overflow-hidden flex items-center justify-center mb-2">
+                        <img src="${p.image}" alt="${p.name}" loading="lazy"
+                            onerror="this.src='https://placehold.co/300x300/f3f4f6/131921?text=Atex'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="flex items-center gap-1.5 mb-1">
+                        <span class="bg-[#cc0c39] text-white text-[11px] font-bold px-1.5 py-0.5 rounded-sm">${p.discount}% off</span>
+                        <span class="text-[#cc0c39] text-[11px] font-bold">Limited deal</span>
+                    </div>
+                    <div class="text-sm font-bold text-gray-900">${formatINR(p.price)} <span class="text-xs font-normal text-gray-500 line-through">${formatINR(p.mrp)}</span></div>
+                    <p class="text-xs text-gray-700 line-clamp-1 mt-0.5 group-hover:text-atex-teal">${p.name}</p>
+                </div>
+            `).join('');
+        }
+
+        function scrollDealStrip(delta) {
+            document.getElementById('dealsStrip').scrollBy({ left: delta, behavior: 'smooth' });
+        }
+
+        function scrollToCatalog() {
+            document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ==================== 5. SEARCH, FILTERING & SORTING ====================
+        function handleSearchInput(val) {
+            const clearBtn = document.getElementById('clearSearchBtn');
+            const suggBox = document.getElementById('searchSuggestions');
+            clearBtn.classList.toggle('hidden', !val.trim());
+
+            const query = val.trim().toLowerCase();
+            if (!query) {
+                suggBox.classList.add('hidden');
+                state.filters.search = '';
+                applyFilters();
+                return;
+            }
+
+            const scopedCat = document.getElementById('searchCategorySelect').value;
+            const matches = PRODUCTS.filter(p => {
+                const catOk = scopedCat === 'All' || p.cat === scopedCat;
+                return catOk && (p.name.toLowerCase().includes(query) || p.brand.toLowerCase().includes(query) || p.cat.toLowerCase().includes(query));
+            }).slice(0, 6);
+
+            if (matches.length === 0) {
+                suggBox.innerHTML = `<div class="px-4 py-3 text-xs text-gray-500">No instant matches for "${val}". Press Enter to search all.</div>`;
+            } else {
+                suggBox.innerHTML = matches.map(p => `
+                    <div onclick="selectAutocompleteItem(${p.id})" class="px-3.5 py-2.5 hover:bg-gray-100 cursor-pointer flex items-center gap-3">
+                        <img src="${p.image}" alt="" class="w-9 h-9 rounded object-cover shrink-0 bg-gray-100">
+                        <div class="min-w-0 flex-1">
+                            <div class="text-xs font-semibold text-gray-900 truncate">${p.name}</div>
+                            <div class="text-[11px] text-atex-teal">in ${p.cat} • <strong>${formatINR(p.price)}</strong></div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            suggBox.classList.remove('hidden');
+        }
+
+        function selectAutocompleteItem(id) {
+            document.getElementById('searchSuggestions').classList.add('hidden');
+            openProductDetail(id);
+        }
+
+        function handleSearchSubmit(e) {
+            e.preventDefault();
+            document.getElementById('searchSuggestions').classList.add('hidden');
+            state.filters.search = document.getElementById('searchInput').value.trim();
+            state.filters.category = document.getElementById('searchCategorySelect').value;
+            applyFilters();
+            scrollToCatalog();
+        }
+
+        function clearSearchInput() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            document.getElementById('searchSuggestions').classList.add('hidden');
+            state.filters.search = '';
+            applyFilters();
+        }
+
+        function selectCategory(cat) {
+            state.filters.category = cat;
+            state.filters.dealsOnly = false;
+            document.getElementById('searchCategorySelect').value = cat;
+            populateCategoryLists();
+            applyFilters();
+        }
+
+        function filterByQuickTag(tag) {
+            resetAllFilters(false);
+            if (tag === 'deals') {
+                state.filters.dealsOnly = true;
+            } else if (tag === 'assured') {
+                state.filters.assuredOnly = true;
+                document.getElementById('filterAssured').checked = true;
+            }
+            applyFilters();
+        }
+
+        function setMinRating(rating) {
+            state.filters.minRating = rating;
+            document.querySelectorAll('.rating-filter-btn').forEach(btn => {
+                const r = Number(btn.dataset.rating);
+                btn.classList.toggle('font-bold', r === rating && rating > 0);
+                btn.classList.toggle('text-atex-teal', r === rating && rating > 0);
+            });
+            applyFilters();
+        }
+
+        function handlePriceSlider(val) {
+            state.filters.maxPrice = Number(val);
+            document.getElementById('priceSliderValue').textContent = formatINR(val);
+            applyFilters();
+        }
+
+        function setPricePreset(val) {
+            document.getElementById('priceRangeSlider').value = val;
+            handlePriceSlider(val);
+        }
+
+        function resetAllFilters(shouldRender = true) {
+            state.filters = {
+                category: 'All',
+                search: '',
+                maxPrice: 150000,
+                minRating: 0,
+                assuredOnly: false,
+                inStockOnly: false,
+                dealsOnly: false,
+                sort: 'featured'
+            };
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            document.getElementById('searchCategorySelect').value = 'All';
+            document.getElementById('filterAssured').checked = false;
+            document.getElementById('filterInStock').checked = false;
+            document.getElementById('priceRangeSlider').value = 150000;
+            document.getElementById('priceSliderValue').textContent = '₹1,50,000';
+            document.getElementById('sortSelect').value = 'featured';
+            populateCategoryLists();
+            if (shouldRender) applyFilters();
+        }
+
+        function applyFilters() {
+            state.filters.category = document.getElementById('searchCategorySelect').value || state.filters.category;
+            state.filters.assuredOnly = document.getElementById('filterAssured').checked;
+            state.filters.inStockOnly = document.getElementById('filterInStock').checked;
+            state.filters.sort = document.getElementById('sortSelect').value;
+
+            const q = state.filters.search.toLowerCase();
+            let filtered = PRODUCTS.filter(p => {
+                if (state.filters.category !== 'All' && p.cat !== state.filters.category) return false;
+                if (q && !(p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q))) return false;
+                if (p.price > state.filters.maxPrice) return false;
+                if (p.rating < state.filters.minRating) return false;
+                if (state.filters.assuredOnly && !p.assured) return false;
+                if (state.filters.inStockOnly && !p.inStock) return false;
+                if (state.filters.dealsOnly && p.discount < 30) return false;
+                return true;
+            });
+
+            // Sorting
+            switch (state.filters.sort) {
+                case 'price-asc': filtered.sort((a, b) => a.price - b.price); break;
+                case 'price-desc': filtered.sort((a, b) => b.price - a.price); break;
+                case 'rating-desc': filtered.sort((a, b) => b.rating - a.rating); break;
+                case 'discount-desc': filtered.sort((a, b) => b.discount - a.discount); break;
+                default: break;
+            }
+
+            // Update Toolbar Labels
+            document.getElementById('resultCount').textContent = filtered.length;
+            const catLabel = document.getElementById('activeCategoryLabel');
+            if (state.filters.dealsOnly) catLabel.textContent = 'in Today\'s Blockbuster Deals';
+            else if (state.filters.category !== 'All') catLabel.textContent = `in "${state.filters.category}"`;
+            else if (q) catLabel.textContent = `for "${state.filters.search}"`;
+            else catLabel.textContent = '';
+
+            const hasActiveFilter = state.filters.category !== 'All' || q || state.filters.maxPrice < 150000 || state.filters.minRating > 0 || state.filters.assuredOnly || state.filters.inStockOnly || state.filters.dealsOnly;
+            document.getElementById('resetFiltersTopBtn').classList.toggle('hidden', !hasActiveFilter);
+
+            renderProductGrid(filtered);
+        }
+
+        // ==================== 6. PRODUCT GRID & 3D CARD RENDERING ====================
+        function renderProductGrid(items) {
+            const grid = document.getElementById('productGrid');
+            const empty = document.getElementById('emptyState');
+
+            if (items.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            grid.innerHTML = items.map(p => {
+                const isWished = state.wishlist.includes(p.id);
+                const cartEntry = state.cart.find(c => c.id === p.id);
+                const qty = cartEntry ? cartEntry.qty : 0;
+
+                return `
+                <article onmousemove="handleCardTilt(event, this)" onmouseleave="resetCardTilt(this)"
+                    class="product-card bg-white rounded-md border border-gray-200/90 flex flex-col justify-between overflow-hidden relative">
+                    
+                    <!-- Top Badges & Wishlist Heart -->
+                    <div class="relative bg-gray-50 h-52 p-3 flex items-center justify-center group cursor-pointer" onclick="openProductDetail(${p.id})">
+                        ${p.discount >= 35 ? `<span class="absolute top-2.5 left-2.5 bg-[#cc0c39] text-white text-[11px] font-bold px-2 py-0.5 rounded-sm z-10">${p.discount}% OFF</span>` : ''}
+                        
+                        <button onclick="event.stopPropagation(); toggleWishlist(${p.id})" aria-label="Toggle Wishlist"
+                            class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 hover:bg-white shadow flex items-center justify-center z-10 transition transform active:scale-90">
+                            <i class="${isWished ? 'fa-solid fa-heart text-rose-600' : 'fa-regular fa-heart text-gray-500 hover:text-rose-500'} text-sm"></i>
+                        </button>
+
+                        <img src="${p.image}" alt="${p.name}" loading="lazy"
+                            onerror="this.src='https://placehold.co/400x400/f3f4f6/131921?text=Atex+Product'"
+                            class="max-h-full max-w-full object-contain rounded group-hover:scale-105 transition-transform duration-300">
+
+                        <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-2 bg-atex-navy/85 text-white text-[11px] font-medium px-3 py-1 rounded-full">
+                            Quick View
+                        </span>
+                    </div>
+
+                    <!-- Product Body -->
+                    <div class="p-3.5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="text-[11px] font-semibold text-gray-500 uppercase tracking-wide">${p.brand}</div>
+                            <h3 onclick="openProductDetail(${p.id})" class="text-sm font-medium text-gray-900 hover:text-atex-tealHover cursor-pointer line-clamp-2 mt-0.5 leading-snug">
+                                ${p.name}
+                            </h3>
+
+                            <!-- Ratings -->
+                            <div class="flex items-center gap-1.5 mt-1.5 text-xs">
+                                <span class="font-bold text-gray-800">${p.rating}</span>
+                                <div class="flex text-[11px]">${renderStars(p.rating)}</div>
+                                <span class="text-atex-teal">(${p.reviews.toLocaleString('en-IN')})</span>
+                            </div>
+
+                            <!-- Price & Discount -->
+                            <div class="mt-2 flex items-baseline flex-wrap gap-1.5">
+                                <span class="text-xl font-extrabold text-gray-900">${formatINR(p.price)}</span>
+                                <span class="text-xs text-gray-500 line-through">${formatINR(p.mrp)}</span>
+                                <span class="text-xs font-semibold text-green-700">(${p.discount}% off)</span>
+                            </div>
+
+                            <!-- Atex Assured & Delivery Info -->
+                            <div class="mt-1.5 flex items-center gap-2 flex-wrap">
+                                ${p.assured ? `<span class="atex-assured text-[10px] font-bold px-2 py-0.5 rounded-sm">Atex Assured</span>` : ''}
+                                <span class="text-[11px] text-gray-600">FREE delivery <strong>${getDeliveryEstimate(p.assured)}</strong></span>
+                            </div>
+                        </div>
+
+                        <!-- Action Area: Add to Cart OR Instant Quantity Stepper (+/-) -->
+                        <div class="mt-3 pt-2 border-t border-gray-100">
+                            ${!p.inStock ? `
+                                <button disabled class="w-full bg-gray-200 text-gray-500 text-xs font-bold py-2 rounded-full cursor-not-allowed">
+                                    Currently Unavailable
+                                </button>
+                            ` : qty === 0 ? `
+                                <button onclick="addToCart(${p.id})" class="w-full bg-atex-yellow hover:bg-atex-yellowHover active:scale-[0.99] text-atex-navy font-semibold text-xs sm:text-[13px] py-2 rounded-full shadow-sm transition">
+                                    Add to Cart
+                                </button>
+                            ` : `
+                                <div class="flex items-center justify-between bg-amber-50 border border-atex-amber rounded-full px-2 py-1">
+                                    <button onclick="updateCartQty(${p.id}, -1)" class="w-7 h-7 rounded-full bg-white hover:bg-gray-100 text-atex-navy font-bold shadow-sm flex items-center justify-center">
+                                        <i class="fa-solid ${qty === 1 ? 'fa-trash-can text-red-600 text-xs' : 'fa-minus text-xs'}"></i>
+                                    </button>
+                                    <span class="text-xs font-extrabold text-atex-navy">${qty} in Cart</span>
+                                    <button onclick="updateCartQty(${p.id}, 1)" class="w-7 h-7 rounded-full bg-white hover:bg-gray-100 text-atex-navy font-bold shadow-sm flex items-center justify-center">
+                                        <i class="fa-solid fa-plus text-xs"></i>
+                                    </button>
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        // Subtle 3D Hover Tilt
+        function handleCardTilt(e, card) {
+            if (window.innerWidth < 768) return;
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateY(-3px)`;
+        }
+
+        function resetCardTilt(card) {
+            card.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg) translateY(0px)';
+        }
+
+        // ==================== 7. PRODUCT DETAIL / QUICK VIEW MODAL ====================
+        function openProductDetail(id) {
+            const p = PRODUCTS.find(item => item.id === id);
+            if (!p) return;
+            const isWished = state.wishlist.includes(p.id);
+            const emi = Math.round(p.price / 6);
+
+            const content = document.getElementById('productModalContent');
+            content.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                    <!-- Left Image Showcase -->
+                    <div class="md:col-span-5 bg-gray-50 rounded-lg p-6 flex flex-col items-center justify-center border border-gray-200 relative">
+                        <img src="${p.image}" alt="${p.name}"
+                            onerror="this.src='https://placehold.co/450x450/f3f4f6/131921?text=Atex'"
+                            class="max-h-72 object-contain rounded">
+                        <button onclick="toggleWishlist(${p.id}); openProductDetail(${p.id});" class="mt-4 text-xs font-semibold flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-gray-300 hover:bg-white transition">
+                            <i class="${isWished ? 'fa-solid fa-heart text-rose-600' : 'fa-regular fa-heart text-gray-600'}"></i>
+                            <span>${isWished ? 'Saved in Wishlist' : 'Add to Wishlist'}</span>
+                        </button>
+                    </div>
+
+                    <!-- Right Specs & Buying Panel -->
+                    <div class="md:col-span-7 space-y-3">
+                        <div class="flex items-center gap-2 text-xs text-atex-teal font-semibold">
+                            <span>Visit the ${p.brand} Store</span>
+                            <span>•</span>
+                            <span>${p.cat}</span>
+                        </div>
+                        <h2 class="text-lg sm:text-xl font-bold text-gray-900 leading-snug">${p.name}</h2>
+
+                        <div class="flex items-center gap-2 text-xs pb-2 border-b border-gray-200">
+                            <span class="font-bold text-sm">${p.rating}</span>
+                            <div class="flex">${renderStars(p.rating)}</div>
+                            <span class="text-atex-teal font-medium">${p.reviews.toLocaleString('en-IN')} ratings</span>
+                            ${p.assured ? `<span class="atex-assured text-[10px] font-bold px-2 py-0.5 rounded-sm ml-2">Atex Assured</span>` : ''}
+                        </div>
+
+                        <!-- Price Block -->
+                        <div>
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-red-600 text-xl font-light">-${p.discount}%</span>
+                                <span class="text-2xl sm:text-3xl font-extrabold text-gray-900">${formatINR(p.price)}</span>
+                            </div>
+                            <div class="text-xs text-gray-500">M.R.P.: <span class="line-through">${formatINR(p.mrp)}</span> (Inclusive of all taxes)</div>
+                            <div class="text-xs text-gray-700 mt-1">
+                                <strong>No Cost EMI</strong> starts at <strong>${formatINR(emi)}/mo</strong>. Standard EMI available.
+                            </div>
+                        </div>
+
+                        <!-- Service Icons -->
+                        <div class="grid grid-cols-3 gap-2 py-2.5 border-y border-gray-200 text-center text-[11px] text-atex-teal">
+                            <div class="flex flex-col items-center gap-1">
+                                <i class="fa-solid fa-rotate-left text-base text-gray-700"></i>
+                                <span>10 Days Replacement</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-1">
+                                <i class="fa-solid fa-truck-fast text-base text-gray-700"></i>
+                                <span>Free Atex Delivery</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-1">
+                                <i class="fa-solid fa-shield-halved text-base text-gray-700"></i>
+                                <span>1 Year Warranty</span>
+                            </div>
+                        </div>
+
+                        <!-- Key Specifications -->
+                        <div>
+                            <h4 class="text-xs font-bold uppercase text-gray-700 mb-1.5">About this item</h4>
+                            <ul class="list-disc pl-5 space-y-1 text-xs sm:text-[13px] text-gray-700">
+                                ${p.specs.map(s => `<li>${s}</li>`).join('')}
+                            </ul>
+                        </div>
+
+                        <!-- Delivery & Buy Buttons -->
+                        <div class="bg-gray-50 p-3.5 rounded-lg border border-gray-200 space-y-2.5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-green-700 font-bold text-sm">${p.inStock ? 'In Stock' : 'Out of Stock'}</span>
+                                <span>Deliver to <strong>${state.location.city} ${state.location.pincode}</strong> by <strong>${getDeliveryEstimate(p.assured)}</strong></span>
+                            </div>
+                            ${p.inStock ? `
+                                <div class="flex flex-col sm:flex-row gap-2.5">
+                                    <button onclick="addToCart(${p.id}); closeAllOverlays();" class="flex-1 bg-atex-yellow hover:bg-atex-yellowHover text-atex-navy font-bold text-sm py-2.5 rounded-full shadow-sm transition">
+                                        Add to Cart
+                                    </button>
+                                    <button onclick="buyNowDirect(${p.id})" class="flex-1 bg-atex-buy hover:bg-atex-buyHover text-atex-navy font-bold text-sm py-2.5 rounded-full shadow-sm transition">
+                                        Buy Now
+                                    </button>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <!-- Verified Customer Reviews Preview -->
+                        <div class="pt-2">
+                            <h4 class="text-xs font-bold uppercase text-gray-700 mb-2">Top Customer Reviews</h4>
+                            <div class="space-y-2 text-xs bg-gray-50 p-3 rounded border border-gray-100">
+                                <div>
+                                    <div class="flex items-center gap-1.5 font-semibold">
+                                        <span class="text-atex-amber">★★★★★</span>
+                                        <span>Worth every rupee! Super fast delivery by Atex</span>
+                                    </div>
+                                    <p class="text-gray-600 mt-0.5">Verified Purchase • Build quality exceeds expectations and packaging was spotless.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            openModal('productModal');
+        }
+
+        // ==================== 8. SHOPPING CART, PROMO CODES & WISHLIST ====================
+        function addToCart(id) {
+            const p = PRODUCTS.find(item => item.id === id);
+            if (!p || !p.inStock) return;
+            const existing = state.cart.find(c => c.id === id);
+            if (existing) existing.qty += 1;
+            else state.cart.push({ id, qty: 1 });
+
+            saveState();
+            updateHeaderBadges();
+            applyFilters();
+            showToast(`Added "${p.brand}" item to Cart`);
+        }
+
+        function buyNowDirect(id) {
+            const existing = state.cart.find(c => c.id === id);
+            if (!existing) {
+                state.cart.push({ id, qty: 1 });
+                saveState();
+                updateHeaderBadges();
+                applyFilters();
+            }
+            closeAllOverlays();
+            openCheckoutModal();
+        }
+
+        function updateCartQty(id, delta) {
+            const idx = state.cart.findIndex(c => c.id === id);
+            if (idx === -1) return;
+            state.cart[idx].qty += delta;
+            if (state.cart[idx].qty <= 0) {
+                state.cart.splice(idx, 1);
+            }
+            saveState();
+            updateHeaderBadges();
+            renderCartDrawer();
+            applyFilters();
+        }
+
+        function removeFromCart(id) {
+            state.cart = state.cart.filter(c => c.id !== id);
+            saveState();
+            updateHeaderBadges();
+            renderCartDrawer();
+            applyFilters();
+        }
+
+        function moveCartToWishlist(id) {
+            if (!state.wishlist.includes(id)) {
+                state.wishlist.push(id);
+            }
+            removeFromCart(id);
+            showToast('Saved item to your Wishlist');
+        }
+
+        function toggleWishlist(id) {
+            const idx = state.wishlist.indexOf(id);
+            if (idx === -1) {
+                state.wishlist.push(id);
+                showToast('Added to Wishlist');
+            } else {
+                state.wishlist.splice(idx, 1);
+                showToast('Removed from Wishlist');
+            }
+            saveState();
+            updateHeaderBadges();
+            applyFilters();
+            renderWishlistDrawer();
+        }
+
+        function calculateCartTotals() {
+            let subtotal = 0;
+            let count = 0;
+            state.cart.forEach(entry => {
+                const p = PRODUCTS.find(item => item.id === entry.id);
+                if (p) {
+                    subtotal += p.price * entry.qty;
+                    count += entry.qty;
+                }
+            });
+
+            let discount = 0;
+            if (state.promo && subtotal > 0) {
+                if (state.promo.type === 'percent') discount = Math.round(subtotal * (state.promo.value / 100));
+                else if (state.promo.type === 'flat') discount = Math.min(subtotal, state.promo.value);
+            }
+
+            const delivery = subtotal === 0 || subtotal >= 499 ? 0 : 49;
+            const total = Math.max(0, subtotal - discount + delivery);
+            return { subtotal, count, discount, delivery, total };
+        }
+
+        function applyPromoCode() {
+            const code = document.getElementById('promoInput').value.trim().toUpperCase();
+            const fb = document.getElementById('promoFeedback');
+            fb.classList.remove('hidden', 'text-green-700', 'text-red-600');
+
+            if (code === 'ATEX10') {
+                state.promo = { code: 'ATEX10', type: 'percent', value: 10 };
+                fb.textContent = '✓ ATEX10 applied! You saved 10% on your order.';
+                fb.classList.add('text-green-700');
+            } else if (code === 'WELCOME500') {
+                state.promo = { code: 'WELCOME500', type: 'flat', value: 500 };
+                fb.textContent = '✓ WELCOME500 applied! Flat ₹500 instant discount.';
+                fb.classList.add('text-green-700');
+            } else {
+                state.promo = null;
+                fb.textContent = 'Invalid promo code. Try ATEX10 or WELCOME500.';
+                fb.classList.add('text-red-600');
+            }
+            renderCartDrawer();
+        }
+
+        function copyPromoCode(code) {
+            const temp = document.createElement('textarea');
+            temp.value = code;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(`Copied promo code "${code}" to clipboard!`);
+        }
+
+        function renderCartDrawer() {
+            const container = document.getElementById('cartItemsContainer');
+            const footer = document.getElementById('cartFooter');
+            const { subtotal, count, discount, delivery, total } = calculateCartTotals();
+
+            document.getElementById('drawerCartCount').textContent = count;
+
+            // Update Free Delivery Progress
+            const statusEl = document.getElementById('freeDeliveryStatus');
+            const barEl = document.getElementById('freeDeliveryBar');
+            if (subtotal >= 499) {
+                statusEl.innerHTML = `<span class="text-green-700 font-bold"><i class="fa-solid fa-circle-check mr-1"></i>Your order qualifies for FREE Atex Delivery!</span>`;
+                barEl.style.width = '100%';
+            } else {
+                const rem = 499 - subtotal;
+                statusEl.textContent = `Add ${formatINR(rem)} more to qualify for FREE Atex Delivery!`;
+                barEl.style.width = `${Math.min(100, (subtotal / 499) * 100)}%`;
+            }
+
+            if (state.cart.length === 0) {
+                footer.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="text-center py-14 space-y-3">
+                        <i class="fa-solid fa-cart-arrow-down text-5xl text-gray-300"></i>
+                        <h4 class="font-bold text-base text-gray-800">Your Atex Cart is empty</h4>
+                        <p class="text-xs text-gray-500 max-w-xs mx-auto">Shop today's blockbuster deals on mobiles, laptops, home appliances & fashion.</p>
+                        <button onclick="closeAllOverlays()" class="bg-atex-yellow hover:bg-atex-yellowHover text-atex-navy font-bold text-xs px-5 py-2.5 rounded-full">
+                            Explore Products
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            footer.classList.remove('hidden');
+            container.innerHTML = state.cart.map(entry => {
+                const p = PRODUCTS.find(item => item.id === entry.id);
+                if (!p) return '';
+                return `
+                <div class="flex gap-3 p-3 bg-white border border-gray-200 rounded-lg">
+                    <img src="${p.image}" alt="${p.name}" class="w-20 h-20 object-contain bg-gray-50 rounded p-1 shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <h4 onclick="closeAllOverlays(); openProductDetail(${p.id});" class="text-xs font-semibold text-gray-900 line-clamp-2 cursor-pointer hover:text-atex-teal">${p.name}</h4>
+                        <div class="text-sm font-extrabold text-gray-900 mt-1">${formatINR(p.price)}</div>
+                        <div class="text-[11px] text-green-700">In Stock • FREE Delivery</div>
+                        <div class="flex items-center gap-2 mt-2 flex-wrap">
+                            <div class="flex items-center border border-gray-300 rounded-full overflow-hidden">
+                                <button onclick="updateCartQty(${p.id}, -1)" class="px-2.5 py-0.5 bg-gray-100 hover:bg-gray-200 text-xs font-bold">-</button>
+                                <span class="px-2.5 text-xs font-bold">${entry.qty}</span>
+                                <button onclick="updateCartQty(${p.id}, 1)" class="px-2.5 py-0.5 bg-gray-100 hover:bg-gray-200 text-xs font-bold">+</button>
+                            </div>
+                            <button onclick="removeFromCart(${p.id})" class="text-[11px] text-atex-teal hover:underline">Delete</button>
+                            <span class="text-gray-300">|</span>
+                            <button onclick="moveCartToWishlist(${p.id})" class="text-[11px] text-atex-teal hover:underline">Save for later</button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+
+            document.getElementById('cartSubtotal').textContent = formatINR(subtotal);
+            const discRow = document.getElementById('cartDiscountRow');
+            if (discount > 0 && state.promo) {
+                discRow.classList.remove('hidden');
+                document.getElementById('appliedPromoLabel').textContent = state.promo.code;
+                document.getElementById('cartDiscountAmount').textContent = `-${formatINR(discount)}`;
+            } else {
+                discRow.classList.add('hidden');
+            }
+            document.getElementById('cartDeliveryFee').textContent = delivery === 0 ? 'FREE' : formatINR(delivery);
+            document.getElementById('cartGrandTotal').textContent = formatINR(total);
+        }
+
+        function renderWishlistDrawer() {
+            const container = document.getElementById('wishlistItemsContainer');
+            document.getElementById('drawerWishlistCount').textContent = state.wishlist.length;
+
+            if (state.wishlist.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-14 space-y-3">
+                        <i class="fa-regular fa-heart text-5xl text-gray-300"></i>
+                        <h4 class="font-bold text-base text-gray-800">Your Wishlist is empty</h4>
+                        <p class="text-xs text-gray-500">Tap the heart icon on any product to save it here for later.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = state.wishlist.map(id => {
+                const p = PRODUCTS.find(item => item.id === id);
+                if (!p) return '';
+                return `
+                <div class="flex gap-3 p-3 border border-gray-200 rounded-lg items-center">
+                    <img src="${p.image}" alt="${p.name}" class="w-16 h-16 object-contain bg-gray-50 rounded p-1 shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="text-xs font-semibold text-gray-900 line-clamp-2">${p.name}</h4>
+                        <div class="text-sm font-bold text-gray-900 mt-1">${formatINR(p.price)}</div>
+                        <div class="flex items-center gap-2 mt-2">
+                            <button onclick="addToCart(${p.id}); toggleWishlist(${p.id});" class="bg-atex-yellow hover:bg-atex-yellowHover text-atex-navy text-[11px] font-bold px-3 py-1 rounded-full">
+                                Move to Cart
+                            </button>
+                            <button onclick="toggleWishlist(${p.id})" class="text-[11px] text-red-600 hover:underline">Remove</button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        // ==================== 9. MULTI-STEP CHECKOUT & ORDER HISTORY ====================
+        let checkoutData = { address: '', payment: '' };
+
+        function openCheckoutModal() {
+            if (state.cart.length === 0) {
+                showToast('Your cart is empty!');
+                return;
+            }
+            closeAllOverlays();
+            // Pre-fill user & location info
+            document.getElementById('chkFullName').value = state.user ? state.user.name : '';
+            document.getElementById('chkCity').value = state.location.city;
+            document.getElementById('chkPincode').value = state.location.pincode;
+
+            goToCheckoutStep(1);
+            openModal('checkoutModal');
+        }
+
+        function goToCheckoutStep(step, e) {
+            if (e) e.preventDefault();
+
+            document.getElementById('checkoutStep1').classList.add('hidden');
+            document.getElementById('checkoutStep2').classList.add('hidden');
+            document.getElementById('checkoutStep3').classList.add('hidden');
+            document.getElementById('checkoutSuccess').classList.add('hidden');
+            document.getElementById('checkoutStepsBar').classList.remove('hidden');
+
+            [1, 2, 3].forEach(n => {
+                const badge = document.getElementById(`stepBadge${n}`);
+                badge.classList.toggle('text-atex-teal', n === step);
+                badge.classList.toggle('text-gray-400', n !== step);
+            });
+
+            if (step === 1) {
+                document.getElementById('checkoutStep1').classList.remove('hidden');
+            } else if (step === 2) {
+                const name = document.getElementById('chkFullName').value.trim();
+                const phone = document.getElementById('chkPhone').value.trim();
+                const addr = document.getElementById('chkAddress').value.trim();
+                const city = document.getElementById('chkCity').value.trim();
+                const pin = document.getElementById('chkPincode').value.trim();
+                checkoutData.address = `${name} (${phone}) — ${addr}, ${city} - ${pin}`;
+                document.getElementById('checkoutStep2').classList.remove('hidden');
+            } else if (step === 3) {
+                const selectedPay = document.querySelector('input[name="paymentMethod"]:checked');
+                checkoutData.payment = selectedPay ? selectedPay.value : 'UPI';
+
+                document.getElementById('reviewAddressText').textContent = checkoutData.address;
+                document.getElementById('reviewPaymentText').textContent = checkoutData.payment;
+
+                const { total } = calculateCartTotals();
+                document.getElementById('reviewTotalAmount').textContent = formatINR(total);
+
+                document.getElementById('reviewItemsList').innerHTML = state.cart.map(entry => {
+                    const p = PRODUCTS.find(item => item.id === entry.id);
+                    return `
+                    <div class="py-2 flex items-center justify-between text-xs">
+                        <span class="truncate pr-3 font-medium text-gray-800">${entry.qty}x ${p.name}</span>
+                        <span class="font-bold shrink-0">${formatINR(p.price * entry.qty)}</span>
+                    </div>
+                    `;
+                }).join('');
+
+                document.getElementById('checkoutStep3').classList.remove('hidden');
+            }
+        }
+
+        function placeFinalOrder() {
+            const { total } = calculateCartTotals();
+            const orderId = 'ATX-' + Math.floor(100000 + Math.random() * 900000);
+            const itemsSnapshot = state.cart.map(entry => {
+                const p = PRODUCTS.find(item => item.id === entry.id);
+                return { id: p.id, name: p.name, image: p.image, price: p.price, qty: entry.qty };
+            });
+
+            const newOrder = {
+                orderId,
+                date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
+                total,
+                address: checkoutData.address,
+                payment: checkoutData.payment,
+                status: 'Arriving ' + getDeliveryEstimate(true),
+                items: itemsSnapshot
+            };
+
+            state.orders.unshift(newOrder);
+            state.cart = [];
+            state.promo = null;
+            saveState();
+            updateHeaderBadges();
+            applyFilters();
+
+            document.getElementById('checkoutStepsBar').classList.add('hidden');
+            document.getElementById('checkoutStep3').classList.add('hidden');
+            document.getElementById('confirmedOrderId').textContent = orderId;
+            document.getElementById('checkoutSuccess').classList.remove('hidden');
+        }
+
+        function renderOrdersDrawer() {
+            const container = document.getElementById('ordersContainer');
+            if (state.orders.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-14 space-y-3">
+                        <i class="fa-solid fa-box-open text-5xl text-gray-300"></i>
+                        <h4 class="font-bold text-base text-gray-800">No orders placed yet</h4>
+                        <p class="text-xs text-gray-500">Orders you place on Atex.in will appear here with live tracking status.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = state.orders.map(order => `
+                <div class="bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm">
+                    <div class="bg-gray-100 px-4 py-2.5 border-b border-gray-200 flex flex-wrap justify-between gap-2 text-[11px] text-gray-600">
+                        <div><span class="uppercase block">Order Placed</span><strong class="text-gray-900">${order.date}</strong></div>
+                        <div><span class="uppercase block">Total</span><strong class="text-gray-900">${formatINR(order.total)}</strong></div>
+                        <div><span class="uppercase block">Order #</span><strong class="font-mono text-gray-900">${order.orderId}</strong></div>
+                    </div>
+                    <div class="p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-green-700"><i class="fa-solid fa-truck mr-1"></i>${order.status}</span>
+                            <span class="text-[11px] text-gray-500">${order.payment}</span>
+                        </div>
+                        <div class="space-y-2">
+                            ${order.items.map(it => `
+                                <div class="flex items-center gap-3">
+                                    <img src="${it.image}" alt="" class="w-12 h-12 object-contain bg-gray-50 rounded p-1 shrink-0">
+                                    <div class="flex-1 min-w-0">
+                                        <div class="text-xs font-semibold text-gray-900 truncate">${it.name}</div>
+                                        <div class="text-[11px] text-gray-500">Qty: ${it.qty} • ${formatINR(it.price)}</div>
+                                    </div>
+                                    <button onclick="addToCart(${it.id})" class="text-[11px] bg-atex-yellow hover:bg-atex-yellowHover text-atex-navy font-bold px-2.5 py-1 rounded-full shrink-0">
+                                        Buy again
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== 10. LOCATION, ACCOUNT & LANGUAGE CONTROLS ====================
+        function setDeliveryLocation(city, pincode) {
+            state.location = { city, pincode };
+            saveState();
+            updateLocationUI();
+            closeAllOverlays();
+            showToast(`Delivery location updated to ${city} ${pincode}`);
+        }
+
+        function handleCustomPincode(e) {
+            e.preventDefault();
+            const city = document.getElementById('customCityInput').value.trim();
+            const pin = document.getElementById('customPinInput').value.trim();
+            if (city && pin.length === 6) {
+                setDeliveryLocation(city, pin);
+            }
+        }
+
+        function updateLocationUI() {
+            const { city, pincode } = state.location;
+            document.getElementById('headerLocationText').textContent = `${city} ${pincode}`;
+            document.getElementById('mobileLocationText').textContent = `Deliver to ${city} ${pincode} - Update location`;
+        }
+
+        function handleAccountSignIn(e) {
+            e.preventDefault();
+            const name = document.getElementById('accountNameInput').value.trim();
+            const email = document.getElementById('accountEmailInput').value.trim();
+            if (!name) return;
+            state.user = { name, email };
+            saveState();
+            updateUserUI();
+            closeAllOverlays();
+            showToast(`Welcome back to Atex, ${name}!`);
+        }
+
+        function handleAccountSignOut() {
+            state.user = null;
+            saveState();
+            updateUserUI();
+            closeAllOverlays();
+            showToast('Signed out of Atex');
+        }
+
+        function updateUserUI() {
+            const firstName = state.user ? state.user.name.split(' ')[0] : 'sign in';
+            document.getElementById('navAccountName').textContent = firstName;
+            document.getElementById('headerUserNameShort').textContent = state.user ? firstName : 'Guest';
+            document.getElementById('drawerUserName').textContent = state.user ? firstName : 'Guest';
+
+            const signOutSec = document.getElementById('signOutSection');
+            const promoGreet = document.getElementById('promoCardGreeting');
+            const promoBtn = document.getElementById('promoCardBtn');
+
+            if (state.user) {
+                signOutSec.classList.remove('hidden');
+                promoGreet.textContent = `Welcome back, ${state.user.name}!`;
+                promoBtn.textContent = 'View Your Orders';
+                promoBtn.onclick = () => openOrdersDrawer();
+            } else {
+                signOutSec.classList.add('hidden');
+                promoGreet.textContent = 'Sign in for your best experience';
+                promoBtn.textContent = 'Sign in securely';
+                promoBtn.onclick = () => openModal('accountModal');
+            }
+        }
+
+        // Bilingual EN / HI Toggle
+        const I18N = {
+            EN: { deliverTo: 'Deliver to', hello: 'Hello,', accountLists: 'Account & Lists', returns: 'Returns', orders: '& Orders', cart: 'Cart', all: 'All' },
+            HI: { deliverTo: 'डिलीवरी स्थान', hello: 'नमस्ते,', accountLists: 'अकाउंट और लिस्ट', returns: 'रिटर्न', orders: 'और ऑर्डर', cart: 'कार्ट', all: 'सभी' }
+        };
+
+        function toggleLanguage() {
+            state.lang = state.lang === 'EN' ? 'HI' : 'EN';
+            document.getElementById('langBadge').textContent = state.lang;
+            document.getElementById('footerLangLabel').textContent = state.lang === 'EN' ? 'English (IN)' : 'हिन्दी (IN)';
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (I18N[state.lang][key]) {
+                    if (key === 'deliverTo') {
+                        const userShort = state.user ? state.user.name.split(' ')[0] : 'Guest';
+                        el.innerHTML = `${I18N[state.lang][key]} <span id="headerUserNameShort">${userShort}</span>`;
+                    } else {
+                        el.textContent = I18N[state.lang][key];
+                    }
+                }
+            });
+            showToast(state.lang === 'HI' ? 'भाषा हिन्दी में बदली गई' : 'Language switched to English');
+        }
+
+        function updateHeaderBadges() {
+            const { count } = calculateCartTotals();
+            document.getElementById('cartBadge').textContent = count;
+            document.getElementById('wishlistBadge').textContent = state.wishlist.length;
+
+            const ordersPill = document.getElementById('ordersCountPill');
+            if (state.orders.length > 0) {
+                ordersPill.textContent = state.orders.length;
+                ordersPill.classList.remove('hidden');
+            } else {
+                ordersPill.classList.add('hidden');
+            }
+        }
+
+        // ==================== 11. DRAWER, MODAL & TOAST HELPERS ====================
+        function openModal(id) {
+            closeAllOverlays();
+            document.getElementById('globalBackdrop').classList.remove('hidden');
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function openCartDrawer() {
+            closeAllOverlays();
+            renderCartDrawer();
+            document.getElementById('globalBackdrop').classList.remove('hidden');
+            document.getElementById('cartDrawer').classList.remove('translate-x-full');
+        }
+
+        function openWishlistDrawer() {
+            closeAllOverlays();
+            renderWishlistDrawer();
+            document.getElementById('globalBackdrop').classList.remove('hidden');
+            document.getElementById('wishlistDrawer').classList.remove('translate-x-full');
+        }
+
+        function openOrdersDrawer() {
+            closeAllOverlays();
+            renderOrdersDrawer();
+            document.getElementById('globalBackdrop').classList.remove('hidden');
+            document.getElementById('ordersDrawer').classList.remove('translate-x-full');
+        }
+
+        function toggleMobileSidebar() {
+            closeAllOverlays();
+            document.getElementById('globalBackdrop').classList.remove('hidden');
+            document.getElementById('mobileNavDrawer').classList.remove('-translate-x-full');
+        }
+
+        function toggleFilterDrawerMobile() {
+            const sidebar = document.getElementById('filterSidebar');
+            if (sidebar.classList.contains('hidden')) {
+                sidebar.classList.remove('hidden');
+                sidebar.classList.add('fixed', 'inset-y-0', 'left-0', 'z-50', 'w-72', 'overflow-y-auto', 'shadow-2xl');
+                document.getElementById('globalBackdrop').classList.remove('hidden');
+            } else {
+                closeAllOverlays();
+            }
+        }
+
+        function closeAllOverlays() {
+            document.getElementById('globalBackdrop').classList.add('hidden');
+            document.getElementById('mobileNavDrawer').classList.add('-translate-x-full');
+            document.getElementById('cartDrawer').classList.add('translate-x-full');
+            document.getElementById('wishlistDrawer').classList.add('translate-x-full');
+            document.getElementById('ordersDrawer').classList.add('translate-x-full');
+
+            ['productModal', 'locationModal', 'accountModal', 'checkoutModal'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+
+            // Reset mobile filter sidebar classes if open
+            const sidebar = document.getElementById('filterSidebar');
+            if (sidebar.classList.contains('fixed')) {
+                sidebar.classList.add('hidden');
+                sidebar.classList.remove('fixed', 'inset-y-0', 'left-0', 'z-50', 'w-72', 'overflow-y-auto', 'shadow-2xl');
+            }
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast-enter bg-atex-navy text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-lg shadow-xl border-l-4 border-atex-amber flex items-center gap-2.5 max-w-xs';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-atex-amber"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => toast.remove(), 260);
+            }, 2600);
+        }
+
+        // Start Atex Storefront on Window Load
+        window.onload = initApp;
+    </script>
+</body>
+</html>
